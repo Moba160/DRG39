@@ -392,10 +392,10 @@
             color: #fff;
         }
 
-        /* Typ-Buttons L/P/G */
-        .neu-type-btn[data-type="l"].active { background: #2c3e50; color: #fff; }
-        .neu-type-btn[data-type="p"].active { background: #27ae60; color: #fff; }
-        .neu-type-btn[data-type="g"].active { background: #d35400; color: #fff; }
+        /* Typ-Buttons L/P/G – Farben passend zu den Gruppenüberschriften */
+        .neu-type-btn[data-type="l"].active { background: linear-gradient(to right, #111, #333); color: #fff; }
+        .neu-type-btn[data-type="p"].active { background: linear-gradient(to right, #4a5c32, #6a7c4f); color: #fff; }
+        .neu-type-btn[data-type="g"].active { background: linear-gradient(to right, #7b331a, #9c4c2d); color: #fff; }
 
         .gat-fd {
             color: #800080;
@@ -412,6 +412,24 @@
         .gat-p {
             color: #555;
         }
+
+        /* Custom Tooltip */
+        .ag-tooltip {
+            position: fixed;
+            background: #222;
+            color: #fff;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 9999;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.15s;
+            max-width: 320px;
+            white-space: normal;
+        }
+        .ag-tooltip.visible { opacity: 1; }
 
         .station-filter-input {
             font-size: 12px;
@@ -1369,6 +1387,13 @@
             background: #d4e4fa !important;
         }
 
+        /* Setze Schriftfarbe für Gruppen-Header beim Hovern auf Schwarz (wg. !important und inline-styles) */
+        .inv-table tbody tr[id^="neu-group-header-"]:hover,
+        .inv-table tbody tr[id^="neu-group-header-"]:hover td,
+        .inv-table tbody tr[id^="neu-group-header-"]:hover span {
+            color: #000 !important;
+        }
+
         .inv-img-cell img {
             max-height: 40px;
             display: block;
@@ -2021,13 +2046,18 @@
 
                                       <th style="padding:4px; display:flex; align-items:center;">
                                           <input type="text" id="inv-neu-filter-id" style="width:55px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="ID...">
-                                          <button id="neu-sym-btn-z" class="gat-btn neu-sym-filter-btn" onclick="toggleNeuSymFilter('Z')" title="Nur z-Fahrzeuge (nicht mehr im Betrieb)" style="color:red;font-weight:bold; margin-left:4px;">z</button>
                                       </th>
                                       <th style="padding:4px;"><input type="text" id="inv-neu-filter-epoche" style="width:40px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="Ep..."></th>
                                       <th style="padding:4px;"><input type="text" id="inv-neu-filter-bv" style="width:50px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="BV..."></th>
                                       <th style="padding:4px;"><input type="text" id="inv-neu-filter-ord" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="Ord.Nr...."></th>
+                                      <th style="padding:4px;"><input type="text" id="inv-neu-filter-gattung" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="Gattung..."></th>
+                                      <th class="lok-col" style="padding:4px;"></th>
                                                                             <th style="padding:2px; min-width:812px; display:flex; align-items:center; justify-content:space-between;">
                                           <div style="display:flex; gap:6px; align-items:center;">
+                                              <button id="neu-sym-btn-z" class="gat-btn" onclick="toggleNeuZFilter()" title="z-Fahrzeuge: alles → nur z → nur nicht-z" style="position:relative; font-weight:bold; min-width:22px; padding:1px 4px; overflow:hidden;">
+                                                  <span id="neu-sym-z-label">z</span>
+                                                  <svg id="neu-sym-z-cross" viewBox="0 0 22 18" style="display:none; position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none;"><line x1="2" y1="16" x2="20" y2="2" stroke="red" stroke-width="1" stroke-linecap="round"/></svg>
+                                              </button>
                                               <div style="display:flex; gap:2px;">
                                                   <button class="gat-btn neu-ep-btn" data-ep="I" onclick="toggleNeuEp(this)">I</button>
                                                   <button class="gat-btn neu-ep-btn active" data-ep="II" onclick="toggleNeuEp(this)">II</button>
@@ -2048,10 +2078,8 @@
                                               <button onclick="invNeuReset()" style="cursor:pointer; padding:0 4px; font-size:13px;" title="Filter zurücksetzen">&#10006;</button>
                                           </div>
                                       </th>
-                                      <th style="padding:4px;"><input type="text" id="inv-neu-filter-gattung" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="Gattung..."></th>
-                                      <th style="padding:4px;"><input type="text" id="inv-neu-filter-dir" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="RBD..."></th>
-                                      <th style="padding:4px;"><input type="text" id="inv-neu-filter-bw" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="BW..."></th>
-                                      <th style="padding:4px;"></th>
+                                      <th class="lok-col" style="padding:4px;"><input type="text" id="inv-neu-filter-dir" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="RBD..."></th>
+                                      <th class="lok-col" style="padding:4px;"><input type="text" id="inv-neu-filter-bw" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="BW..."></th>
                                       <th style="padding:4px;"></th>
                                       <th style="padding:4px;">
                                           <input type="text" id="inv-neu-filter-modell" style="width:110px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="Modell (Hst Art)">
@@ -2059,19 +2087,20 @@
                                       <th style="padding:4px;"></th>
                                       <th style="padding:4px;"></th>
                                       <th style="padding:4px; text-align:center; white-space:nowrap; display:flex; align-items:center; gap:2px;">
-                                          <button id="neu-ausstattung-toggle" class="gat-btn" style="padding:1px 3px;" onclick="toggleNeuAusstattung()" data-state="0" title="Ausstattung (leer/gefüllt)">&#x25EF;</button>
-                                          <button id="neu-sym-btn-zs" class="gat-btn neu-sym-filter-btn" onclick="toggleNeuSymFilter('Zs')" title="Zugschlussscheibe"><svg width="8" height="11" viewBox="0 0 12 16"><rect x="0.5" y="0.5" width="11" height="15" fill="white" stroke="#333" stroke-width="1"/><polygon points="0.5,0.5 11.5,0.5 6,8" fill="red"/><polygon points="0.5,15.5 11.5,15.5 6,8" fill="red"/></svg></button>
-                                          <button id="neu-sym-btn-kd" class="gat-btn neu-sym-filter-btn" onclick="toggleNeuSymFilter('Kd')" title="KD-Schnittstelle">KD</button>
-                                          <button id="neu-sym-btn-puf" class="gat-btn neu-sym-filter-btn" onclick="toggleNeuSymFilter('Puf')" title="Pufferkondensator">&#x22A5;&#x22A5;</button>
+                                          <button id="neu-ausstattung-toggle" class="gat-btn" style="padding:1px 3px;" onclick="toggleNeuAusstattung()" data-state="0" data-tooltip="Ausstattung: alles anzeigen &#x2192; nur mit &#x2192; nur ohne">&#x25EF;</button>
+                                          <button id="neu-sym-btn-bel" class="gat-btn" onclick="toggleNeuTriFilter('Bel')" data-tooltip="Beleuchtung: alles &#x2192; nur mit &#x2192; nur ohne"><svg width="10" height="13" viewBox="0 0 14 18"><circle cx="7" cy="7" r="5" fill="#ffe066" stroke="#cc9900" stroke-width="1.2"/><rect x="4.5" y="11.5" width="5" height="2" rx="0.5" fill="#999"/><rect x="5" y="13.5" width="4" height="1.5" rx="0.5" fill="#999"/><line x1="7" y1="2" x2="7" y2="0.5" stroke="#cc9900" stroke-width="1"/></svg></button>
+                                          <button id="neu-sym-btn-gam" class="gat-btn" onclick="toggleNeuTriFilter('Gam')" data-tooltip="Glockenankermotor: alles &#x2192; nur mit &#x2192; nur ohne" style="font-size:14px;">&#9673;</button>
+                                          <button id="neu-sym-btn-zs" class="gat-btn" onclick="toggleNeuTriFilter('Zs')" data-tooltip="Zugschlussscheibe: alles &#x2192; nur mit &#x2192; nur ohne"><svg width="8" height="11" viewBox="0 0 12 16"><rect x="0.5" y="0.5" width="11" height="15" fill="white" stroke="#333" stroke-width="1"/><polygon points="0.5,0.5 11.5,0.5 6,8" fill="red"/><polygon points="0.5,15.5 11.5,15.5 6,8" fill="red"/></svg></button>
+                                          <button id="neu-sym-btn-kd" class="gat-btn" onclick="toggleNeuTriFilter('Kd')" data-tooltip="KD-Schnittstelle: alles &#x2192; nur mit &#x2192; nur ohne. KD = Decoder schon beim Kauf enthalten"><svg width="16" height="14" viewBox="0 0 16 14"><rect x="1" y="4" width="14" height="6" rx="2" fill="none" stroke="#333" stroke-width="1.2"/><line x1="4" y1="7" x2="4" y2="4" stroke="#333" stroke-width="1"/><line x1="4" y1="4" x2="7" y2="4" stroke="#333" stroke-width="1"/><line x1="7" y1="4" x2="7" y2="7" stroke="#333" stroke-width="1"/><line x1="9" y1="7" x2="9" y2="4" stroke="#333" stroke-width="1"/><line x1="9" y1="4" x2="12" y2="4" stroke="#333" stroke-width="1"/><line x1="12" y1="4" x2="12" y2="7" stroke="#333" stroke-width="1"/></svg></button>
+                                          <button id="neu-sym-btn-puf" class="gat-btn" onclick="toggleNeuTriFilter('Puf')" data-tooltip="Pufferkondensator: alles &#x2192; nur mit &#x2192; nur ohne"><svg width="14" height="14" viewBox="0 0 14 14"><line x1="2" y1="7" x2="5" y2="7" stroke="#333" stroke-width="1.2"/><line x1="5" y1="3" x2="5" y2="11" stroke="#333" stroke-width="2"/><line x1="9" y1="3" x2="9" y2="11" stroke="#333" stroke-width="2"/><line x1="9" y1="7" x2="12" y2="7" stroke="#333" stroke-width="1.2"/></svg></button>
                                       </th>
                                       <th style="padding:4px; text-align:center;">
-                                          <button id="neu-sym-btn-ovp" class="gat-btn neu-sym-filter-btn" onclick="toggleNeuSymFilter('Ovp')" title="OVP vorhanden"><svg width="16" height="10" viewBox="0 0 22 14"><rect x="1" y="3" width="18" height="10" rx="1" fill="none" stroke="#555" stroke-width="1.5"/><polygon points="1,3 10,1 19,3" fill="#b8d4f5" stroke="#555" stroke-width="1"/></svg></button>
+                                          <button id="neu-sym-btn-ovp" class="gat-btn" onclick="toggleNeuTriFilter('Ovp')" data-tooltip="OVP (Originalverpackung): alles &#x2192; nur mit &#x2192; nur ohne"><svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="3" width="18" height="10" rx="1" fill="none" stroke="#555" stroke-width="1.5"/><polygon points="1,3 10,1 19,3" fill="#b8d4f5" stroke="#555" stroke-width="1"/><line x1="10" y1="1" x2="10" y2="3" stroke="#555" stroke-width="1"/></svg></button>
                                       </th>
                                       <th style="padding:4px;"><input type="text" id="inv-neu-filter-zuglauf" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="Zuglauf..."></th>
                                       <th style="padding:4px; text-align:center;">
                                           <div style="display:flex; align-items:center; gap:2px;">
                                               <input type="text" id="inv-neu-filter-anmerkung" style="width:80px; font-size:11px; padding:2px; box-sizing:border-box;" oninput="invNeuRender()" placeholder="Anmerkung...">
-                                              <button id="neu-sym-btn-bel" class="gat-btn neu-sym-filter-btn" onclick="toggleNeuSymFilter('Bel')" title="Beleuchtung vorhanden"><svg width="10" height="13" viewBox="0 0 14 18"><circle cx="7" cy="7" r="5" fill="#ffe066" stroke="#cc9900" stroke-width="1.2"/><rect x="4.5" y="11.5" width="5" height="2" rx="0.5" fill="#999"/></svg></button>
                                           </div>
                                       </th>
 
@@ -2081,12 +2110,12 @@
                                     <th style="padding:4px; text-align:left;">Ep.</th>
                                     <th style="padding:4px; text-align:left;">BV</th>
                                     <th style="padding:4px; text-align:left;">Ord.-Nr.</th>
-                                    <th style="padding:2px;"></th>
                                     <th style="padding:4px; text-align:left;">Gattung</th>
-                                    <th style="padding:4px; text-align:left;">RBD</th>
-                                    <th style="padding:4px; text-align:left;">BW</th>
+                                    <th class="lok-col" style="padding:4px; text-align:left;">Adr/Dec/SS</th>
+                                    <th style="padding:2px;"></th>
+                                    <th class="lok-col" style="padding:4px; text-align:left;">RBD</th>
+                                    <th class="lok-col" style="padding:4px; text-align:left;">BW</th>
                                     <th style="padding:4px; text-align:right;">L&uuml;P</th>
-                                    <th style="padding:4px; text-align:left;">Adr/Dec/SS</th>
                                     <th style="padding:4px; text-align:left;">Modell</th>
                                     <th style="padding:4px; text-align:left;">Set</th>
                                     <th style="padding:4px; text-align:left;">Kauf</th>
@@ -7922,20 +7951,70 @@ ${von} â€“ ${nach}`;
                 }
             };
 
-            // Symbol-Filter-States
+            // Symbol-Filter-States (tri-state: 0=alles, 1=nur mit, 2=nur ohne)
             window._neuFilterZ   = false;
-            window._neuFilterOvp = false;
-            window._neuFilterZs  = false;
-            window._neuFilterBel = false;
-            window._neuFilterKd  = false;
-            window._neuFilterPuf = false;
+            const _triFilterNames = ['Ovp', 'Zs', 'Bel', 'Gam', 'Kd', 'Puf'];
+            _triFilterNames.forEach(n => window['_neuTri' + n] = 0);
 
-            window.toggleNeuSymFilter = function(name) {
-                window['_neuFilter' + name] = !window['_neuFilter' + name];
+            function applyNeuTriBtnStyle(name, state) {
                 const btn = document.getElementById('neu-sym-btn-' + name.toLowerCase());
-                if (btn) btn.classList.toggle('active', window['_neuFilter' + name]);
+                if (!btn) return;
+                if (state === 0) {
+                    btn.style.background = '#e0e0e0';
+                    btn.style.opacity = '0.5';
+                    btn.style.outline = '';
+                } else if (state === 1) {
+                    btn.style.background = '#888';
+                    btn.style.opacity = '1';
+                    btn.style.outline = '2px solid #555';
+                } else {
+                    btn.style.background = '#ccc';
+                    btn.style.opacity = '1';
+                    btn.style.outline = '2px dashed #888';
+                }
+            }
+            _triFilterNames.forEach(n => applyNeuTriBtnStyle(n, 0));
+
+            window.toggleNeuTriFilter = function(name) {
+                window['_neuTri' + name] = (window['_neuTri' + name] + 1) % 3;
+                applyNeuTriBtnStyle(name, window['_neuTri' + name]);
                 invNeuRender();
             };
+
+            // z-Filter: 0 = alles, 1 = nur z, 2 = nur nicht-z
+            window._neuFilterZState = 2;
+            function applyNeuZBtnStyle(state) {
+                const btn = document.getElementById('neu-sym-btn-z');
+                const lbl = document.getElementById('neu-sym-z-label');
+                const cross = document.getElementById('neu-sym-z-cross');
+                if (!btn) return;
+                if (state === 0) {
+                    // alles: hellgrau, kein Kreuz
+                    btn.style.background = '#e0e0e0';
+                    btn.style.color = 'red';
+                    btn.style.fontWeight = 'normal';
+                    if (cross) cross.style.display = 'none';
+                } else if (state === 1) {
+                    // nur z: mittelgrau aktiv, z sichtbar
+                    btn.style.background = '#888';
+                    btn.style.color = 'red';
+                    btn.style.fontWeight = 'bold';
+                    if (cross) cross.style.display = 'none';
+                } else {
+                    // nur nicht-z: mittelgrau aktiv + diagonales Kreuz, z in rot
+                    btn.style.background = '#888';
+                    btn.style.color = 'red';
+                    btn.style.fontWeight = 'bold';
+                    if (cross) cross.style.display = 'block';
+                }
+            }
+            window.toggleNeuZFilter = function() {
+                window._neuFilterZState = (window._neuFilterZState + 1) % 3;
+                applyNeuZBtnStyle(window._neuFilterZState);
+                invNeuRender();
+            };
+            // Initial-Zustand setzen (z ausblenden = Zustand 2)
+            (function() { applyNeuZBtnStyle(2); })();
 
             window.invNeuReset = function () {
                 ['inv-neu-filter-all', 'inv-neu-filter-id', 'inv-neu-filter-epoche', 'inv-neu-filter-bv', 'inv-neu-filter-gattung', 'inv-neu-filter-ord', 'inv-neu-filter-dir', 'inv-neu-filter-bw', 'inv-neu-filter-hst', 'inv-neu-filter-art'].forEach(id => {
@@ -7944,12 +8023,11 @@ ${von} â€“ ${nach}`;
                 });
                 document.querySelectorAll('.neu-type-btn').forEach(b => b.classList.add('active'));
                 window._neuFilterZ   = false;
-                window._neuFilterOvp = false;
-                window._neuFilterZs  = false;
-                window._neuFilterBel = false;
-                window._neuFilterKd  = false;
-                window._neuFilterPuf = false;
+                window._neuFilterZState = 0;
+                _triFilterNames.forEach(n => { window['_neuTri' + n] = 0; applyNeuTriBtnStyle(n, 0); });
                 document.querySelectorAll('.neu-sym-filter-btn').forEach(b => b.classList.remove('active'));
+                const zBtn = document.getElementById('neu-sym-btn-z');
+                if (zBtn) { window._neuFilterZState = 0; applyNeuZBtnStyle(0); }
                 invNeuRender();
             };
 
@@ -8036,11 +8114,12 @@ ${von} â€“ ${nach}`;
                         const epVal = (cols[1] || '').toLowerCase();
                         const bvVal = (cols[2] || '').toLowerCase();
                         const gatVal = (cols[3] || '').toLowerCase().replace(/[\^_]/g, '');
-                        const ordVal = (cols[4] || '').toLowerCase();
-                        const dirVal = (cols[5] || '').toLowerCase();
-                        const bwVal = (cols[6] || '').toLowerCase();
-                        const hstVal = (cols[7] || '').toLowerCase();
-                        const artVal = (cols[8] || '').toLowerCase();
+                        const gbVal = (cols[4] || '').toLowerCase();
+                        const ordVal = (cols[5] || '').toLowerCase();
+                        const dirVal = (cols[6] || '').toLowerCase();
+                        const bwVal = (cols[7] || '').toLowerCase();
+                        const hstVal = (cols[8] || '').toLowerCase();
+                        const artVal = (cols[9] || '').toLowerCase();
 
                         // Type filter
                         if (activeTypes.length > 0 && activeTypes.length < 3) {
@@ -8058,25 +8137,33 @@ ${von} â€“ ${nach}`;
                         }
 
                         // Checkbox filter
-                        const cZ = (cols[10] || '').toLowerCase();
-                        const cOvp = (cols[12] || '').trim();
-                        const cZs = (cols[16] || '').toLowerCase();
-                        const cBel = (cols[18] || '').toLowerCase();
-                        const cKd = (cols[24] || '').toLowerCase();
-                        const cPuf = (cols[25] || '').toLowerCase();
+                        const cZ = (cols[11] || '').toLowerCase();
+                        const cOvp = (cols[13] || '').trim();
+                        const cZs = (cols[17] || '').toLowerCase();
+                        const cBel = (cols[19] || '').toLowerCase();
+                        const cKd = (cols[25] || '').toLowerCase();
+                        const cPuf = (cols[26] || '').toLowerCase();
 
-                        if (window._neuFilterZ && cZ !== 'z' && cZ !== 'x') return;
-                        if (window._neuFilterOvp && cOvp === '') return;
-                        if (window._neuFilterZs && cZs !== 'x') return;
-                        if (window._neuFilterBel && cBel !== 'x') return;
-                        if (window._neuFilterKd && cKd !== 'x') return;
-                        if (window._neuFilterPuf && cPuf !== 'x') return;
+                        if (window._neuFilterZState === 1 && cZ !== 'z' && cZ !== 'x') return;  // nur z
+                        if (window._neuFilterZState === 2 && (cZ === 'z' || cZ === 'x')) return; // nur nicht-z
+
+                        // Tri-State: 1=nur mit (x), 2=nur ohne
+                        function triCheck(state, val) {
+                            if (state === 1 && val !== 'x') return true; // herausfiltern
+                            if (state === 2 && val === 'x') return true; // herausfiltern
+                            return false;
+                        }
+                        if (triCheck(window._neuTriOvp, cOvp === '' ? '' : 'x')) return;
+                        if (triCheck(window._neuTriZs,  cZs))  return;
+                        if (triCheck(window._neuTriBel, cBel)) return;
+                        if (triCheck(window._neuTriKd,  cKd))  return;
+                        if (triCheck(window._neuTriPuf, cPuf)) return;
 
                         // Ausstattung (leer/nicht leer)
                         if (ausstattungState === '1') {
-                            if (!cols[16] && !cols[18] && !cols[24] && !cols[25]) return;
+                            if (!cols[17] && !cols[19] && !cols[25] && !cols[26]) return;
                         } else if (ausstattungState === '2') {
-                            if (cols[16] || cols[18] || cols[24] || cols[25]) return;
+                            if (cols[17] || cols[19] || cols[25] || cols[26]) return;
                         }
 
                         // Regex Text filter
@@ -8087,11 +8174,11 @@ ${von} â€“ ${nach}`;
                         if (filterGat && !matchRegex(filterGat, gatVal)) return;
                         if (filterDir && !matchRegex(filterDir, dirVal)) return;
                         if (filterBw && !matchRegex(filterBw, bwVal)) return;
-                        if (filterZuglauf && !matchRegex(filterZuglauf, cols[17] || '')) return;
-                        if (filterAnmerkung && !matchRegex(filterAnmerkung, cols[26] || '')) return;
+                        if (filterZuglauf && !matchRegex(filterZuglauf, cols[18] || '')) return;
+                        if (filterAnmerkung && !matchRegex(filterAnmerkung, cols[27] || '')) return;
                         
                         if (filterModell) {
-                            const combined = (cols[7] || '') + ' ' + (cols[8] || '');
+                            const combined = (cols[8] || '') + ' ' + (cols[9] || '');
                             if (!matchRegex(filterModell, combined)) return;
                         }
 
@@ -8107,6 +8194,17 @@ ${von} â€“ ${nach}`;
                         }
                         currentGroup.items.push(cols);
                     }
+                });
+
+                let hasLoks = false;
+                groups.forEach(g => {
+                    if (g.items.some(c => (c[0] || '').toLowerCase().startsWith('l'))) {
+                        hasLoks = true;
+                    }
+                });
+                
+                document.querySelectorAll('.lok-col').forEach(el => {
+                    el.style.display = hasLoks ? '' : 'none';
                 });
 
                 // Second pass: render
@@ -8149,9 +8247,9 @@ ${von} â€“ ${nach}`;
                         tr.className = 'neu-group-row-' + group.id;
                         tr.style.display = window._allNeuCollapsed ? 'none' : '';
                         const id = cols[0] || '';
-                        const hst = cols[7] || '';
-                        const art = cols[8] || '';
-                        const ord = cols[4] || '';
+                        const hst = cols[8] || '';
+                        const art = cols[9] || '';
+                        const ord = cols[5] || '';
                         const idType = id.charAt(0).toUpperCase();
                         const formatGat = (str) => {
                             if (!str) return '';
@@ -8176,8 +8274,8 @@ ${von} â€“ ${nach}`;
                         let gattungHtml = '';
                         let ordHtml = '';
                         if (idType === 'P' || idType === 'G') {
-                            ordHtml = formatGat(cols[3]) + '<br>' + ord;
-                            gattungHtml = '';
+                            ordHtml = formatGat(cols[4]) + '<br>' + ord;
+                            gattungHtml = formatGat(cols[3]);
                         } else {
                             ordHtml = ord;
                             gattungHtml = formatGat(cols[3]);
@@ -8211,19 +8309,19 @@ ${von} â€“ ${nach}`;
                         }
 
                         // ---- z-Flag ----
-                        const zFlag = (cols[10] || '').toLowerCase() === 'x';
+                        const zFlag = (cols[11] || '').toLowerCase() === 'x';
                         const zHtml = zFlag ? '<span style="color:red;font-weight:bold;font-size:10px;margin-right:2px;">z</span>' : '';
 
                         // ---- LüP ----
-                        const lupStr = (cols[11] || '');
+                        const lupStr = (cols[12] || '');
                         const lupHtml = lupStr ? '<span style="white-space:nowrap;">' + lupStr + '</span>' : '';
 
                         // ---- Set ----
-                        const setStr = (cols[20] || '');
+                        const setStr = (cols[21] || '');
                         const setHtml = setStr ? '<span style="font-size:11px;color:#555;">' + setStr + '</span>' : '';
 
                         // ---- OVP-Symbol ----
-                        const ovpFlag = (cols[12] || '').trim() !== '';
+                        const ovpFlag = (cols[13] || '').trim() !== '';
                         const ovpHtml = ovpFlag
                             ? '<svg width="22" height="14" viewBox="0 0 22 14" style="vertical-align:middle;" title="OVP vorhanden">'
                               + '<rect x="1" y="3" width="18" height="10" rx="1" fill="none" stroke="#555" stroke-width="1.5"/>'
@@ -8233,20 +8331,20 @@ ${von} â€“ ${nach}`;
                             : '';
 
                         // ---- Datum / KP / Quelle ----
-                        let kpStr = cols[14] ? '<span style="color:#000;"><b>' + cols[14] + '&euro;</b></span>' : '';
-                        let datumStr = cols[13] ? '<span>' + cols[13] + '</span>' : '';
+                        let kpStr = cols[15] ? '<span style="color:#000;"><b>' + cols[15] + '&euro;</b></span>' : '';
+                        let datumStr = cols[14] ? '<span>' + cols[14] + '</span>' : '';
                         let topRowHtml = (kpStr || datumStr) ? '<div style="display:flex; justify-content:space-between; gap:4px; font-size:10px; color:#666;">' + datumStr + kpStr + '</div>' : '';
-                        const quelleHtml = cols[15] ? '<div style="font-size:10px;color:#888;">' + cols[15] + '</div>' : '';
+                        const quelleHtml = cols[16] ? '<div style="font-size:10px;color:#888;">' + cols[16] + '</div>' : '';
                         const kaufHtml = [topRowHtml, quelleHtml].filter(Boolean).join('');
 
                         // ---- Ausstattungs-Symbole ----
                         let ausstattungHtml = '';
                         // GAM
-                        if (cols[9] && cols[9].trim().toLowerCase() === 'x') {
+                        if (cols[10] && cols[10].trim().toLowerCase() === 'x') {
                             ausstattungHtml += '<span title="Glockenankermotor" style="cursor:help;font-size:14px;">&#9673;</span>';
                         }
                         // Zugschlussscheibe
-                        if ((cols[16] || '').toLowerCase() === 'x') {
+                        if ((cols[17] || '').toLowerCase() === 'x') {
                             ausstattungHtml += '<svg width="12" height="16" viewBox="0 0 12 16" style="vertical-align:middle;margin:0 1px;" title="Zugschlussscheibe">'
                               + '<rect x="0.5" y="0.5" width="11" height="15" fill="white" stroke="#333" stroke-width="1"/>'
                               + '<polygon points="0.5,0.5 11.5,0.5 6,8" fill="red"/>'
@@ -8256,7 +8354,7 @@ ${von} â€“ ${nach}`;
                               + '</svg>';
                         }
                         // KD
-                        if ((cols[24] || '').toLowerCase() === 'x') {
+                        if ((cols[25] || '').toLowerCase() === 'x') {
                             ausstattungHtml += '<svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:middle;margin:0 1px;" title="KD-Schnittstelle">'
                               + '<rect x="1" y="4" width="14" height="6" rx="2" fill="none" stroke="#333" stroke-width="1.2"/>'
                               + '<line x1="4" y1="7" x2="4" y2="4" stroke="#333" stroke-width="1"/>'
@@ -8268,7 +8366,7 @@ ${von} â€“ ${nach}`;
                               + '</svg>';
                         }
                         // Puf
-                        if ((cols[25] || '').toLowerCase() === 'x') {
+                        if ((cols[26] || '').toLowerCase() === 'x') {
                             ausstattungHtml += '<svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin:0 1px;" title="Pufferkondensator">'
                               + '<line x1="2" y1="7" x2="5" y2="7" stroke="#333" stroke-width="1.2"/>'
                               + '<line x1="5" y1="3" x2="5" y2="11" stroke="#333" stroke-width="2"/>'
@@ -8280,11 +8378,11 @@ ${von} â€“ ${nach}`;
                         // ---- Anmerkungen (Bel + Korr-Indikator + Zuglauf) ----
                         let anmerkungHtml = '';
                         let rowStyle = '';
-                        if (cols[19] && cols[19].trim() !== '') {
+                        if (cols[20] && cols[20].trim() !== '') {
                             anmerkungHtml += '% ';
                             rowStyle = 'background-color:#fffde7;';
                         }
-                        if ((cols[18] || '').toLowerCase() === 'x') {
+                        if ((cols[19] || '').toLowerCase() === 'x') {
                             anmerkungHtml += '<svg width="14" height="18" viewBox="0 0 14 18" style="vertical-align:middle;" title="Beleuchtung">'
                               + '<circle cx="7" cy="7" r="5" fill="#ffe066" stroke="#cc9900" stroke-width="1.2"/>'
                               + '<rect x="4.5" y="11.5" width="5" height="2" rx="0.5" fill="#999"/>'
@@ -8292,18 +8390,13 @@ ${von} â€“ ${nach}`;
                               + '<line x1="7" y1="2" x2="7" y2="0.5" stroke="#cc9900" stroke-width="1"/>'
                               + '</svg> ';
                         }
-                        let combinedAnmerkung = [];
-                        if (cols[17]) combinedAnmerkung.push('Lauf: ' + cols[17]);
-                        // Wait, Anmerkung used to be in `loks.csv` / `p.csv` but it was not requested to be merged or there's no Anmerkung column in `fahrzeuge.csv`!
-                        // "Die Spalte Zugschluss stelle vor der Spalte Anmerkungen dar."
-                        // It seems we should just render it in the last column.
-                        anmerkungHtml += combinedAnmerkung.join(', ');
+                        let zuglaufHtml = cols[18] || '';
 
                         // ---- Adr/Dec/SS ----
                         let adrDecHtml = '';
-                        if (cols[21]) adrDecHtml += '<div><b>' + cols[21] + '</b></div>';
-                        if (cols[22]) adrDecHtml += '<div>' + cols[22] + '</div>';
+                        if (cols[22]) adrDecHtml += '<div><b>' + cols[22] + '</b></div>';
                         if (cols[23]) adrDecHtml += '<div>' + cols[23] + '</div>';
+                        if (cols[24]) adrDecHtml += '<div>' + cols[24] + '</div>';
 
                         tr.style.cssText = rowStyle;
                         tr.innerHTML = 
@@ -8311,17 +8404,18 @@ ${von} â€“ ${nach}`;
                             '<td style="padding:1px 4px; vertical-align:middle;">' + (cols[1] || '') + '</td>' +
                             '<td style="padding:1px 4px; vertical-align:middle;">' + (cols[2] || '') + '</td>' +
                             '<td style="padding:1px 4px; vertical-align:middle;">' + ordHtml + '</td>' +
-                            '<td class="inv-img-cell" style="padding:0 2px; vertical-align:middle;"><div class="img-col-div"><img src="' + imgSrc + '"></div></td>' +
                             '<td style="padding:1px 4px; vertical-align:middle;">' + gattungHtml + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle;">' + (cols[5] || '') + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle;">' + (cols[6] || '') + '</td>' +
+                            '<td class="lok-col" style="padding:1px 4px; vertical-align:middle; font-size:10px;' + (hasLoks ? '' : 'display:none;') + '">' + adrDecHtml + '</td>' +
+                            '<td class="inv-img-cell" style="padding:0 2px; vertical-align:middle;"><div class="img-col-div"><img src="' + imgSrc + '"></div></td>' +
+                            '<td class="lok-col" style="padding:1px 4px; vertical-align:middle;' + (hasLoks ? '' : 'display:none;') + '">' + (cols[6] || '') + '</td>' +
+                            '<td class="lok-col" style="padding:1px 4px; vertical-align:middle;' + (hasLoks ? '' : 'display:none;') + '">' + (cols[7] || '') + '</td>' +
                             '<td style="padding:1px 4px; vertical-align:middle; text-align:right; white-space:nowrap;">' + lupHtml + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle; font-size:10px;">' + adrDecHtml + '</td>' +
                             '<td style="padding:1px 4px; vertical-align:middle;">' + (hstHtml ? hstHtml + ' ' : '') + artHtml + '</td>' +
                             '<td style="padding:1px 4px; vertical-align:middle;">' + setHtml + '</td>' +
                             '<td style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + kaufHtml + '</td>' +
                             '<td style="padding:1px 4px; text-align:center; vertical-align:middle; white-space:nowrap;">' + ausstattungHtml + '</td>' +
                             '<td style="padding:1px 4px; text-align:center; vertical-align:middle;">' + ovpHtml + '</td>' +
+                            '<td style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + zuglaufHtml + '</td>' +
                             '<td style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + anmerkungHtml + '</td>';
                         // Fehlenden Bildnamen anzeigen wenn kein Bild vorhanden
                         const imgEl = tr.querySelector('.inv-img-cell img');

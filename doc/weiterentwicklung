@@ -1,10 +1,12 @@
 Agent: Ignoriere diese Datei!!!
 
- 
+ Script jpg -> png
+ Script rechts abschneiden (später)
 
+Die Spalte Anmerkung ist in fahrzeuge.csv nicht da. Merge sie aus loks.csv, p.csv und g.csv. Achte auf die Codierung.
 
-fahrzeuge.csv hat jetzt schon ein Umlautproblem. Achte beim Merge darauf, dass gemergte Einträge nicht in ihrer möglicherweise
-falschen Ursprungscodierung fahrzeuge.csv korrumpieren.
+Das Icon auf dem Filterbutton für GAM und der in den Spalten angezeigte Wert sind unterschiedlich. Vereinheitliche auf das in den Spalten gezeigte Symbol. Und nur bei diesem hast du einen Tooltipp gemacht, mach das auch bei den anderen Werten. Ferner mache einen echten Tooltipp und keinen ?-Cursor
+Diese Filter sind hässlich und uneinheitlich. Die dreiwertigkeit muss doch immer das gleiche Symbol zeigen: aktiv, ausgegraut und diagonal gestrichen.
 
 Nimm in der Visualisierung von fahrzeuge.csv im Tab Rollmaterial die Spalte Anmerkung als letzte mit auf einschl. Filter
 Mach noch einen generellen Textfilter in der Bildspalte rechts vom dortigen Button [G] mit dem Hinweistext "Suche überall ..."
@@ -19,14 +21,10 @@ vor mit dem Wert für den Epochefilter rechts oben. Ist dort bspw. II gewählt, 
 aber möglich sein, andere Epochen dazuzuwählen. Mach einen Filter in der Spalte Ausstattung, der leer/nichtleer zu
 filtern erlaubt. Lass dir was schönes einfallen, ein schnödes Dropdown leer/nicht leer/alle ist für mich zu wenig. 
 
-Die Spalte Gattungsbezirk kann ^ für Hochstellung und _ für Tiefstellung enthalten. Erstes ^/_ leitet das ein, zweites ^/_ 
-beendet den Modus. Beispiel: S^3^/_6_ hat 3 oben, / normal und 6 unten. Ein schließendes ^/_ kann fehlen, dann gilt es
-bis zum Rest des Wertes.
 
 
-Färbe die Gruppen-/Titelzeilen. Für Loks weiß auf schwarz. Für Personenwagen weiß auf braungrün, für Güterwagen weiß auf 
-rotbraun. Das Kriterium ist die ID, die mit L, P, G beginnt. Es kann in einer Gruppe von L (Loks) tatsächlich wenige P
-geben; es gilt die Farbe der Mehrheit. Die Datenzeilen bleiben wie bisher abwechselnd gefärbt.
+
+
 
 
 
