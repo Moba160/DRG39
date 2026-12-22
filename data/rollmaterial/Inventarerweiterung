@@ -1,6 +1,6 @@
-Das ist die Anweisung, wie du Rollmaterial hinzufügst.
+Das ist die Anweisung, wie du Rollmaterial hinzufügst. 
 
-Zieldatei ist fahrzeuge.csv
+Zieldatei ist fahrzeuge.csv, behalte die Codierung der Datei bei.
 Beim Hinzufügen von Loks füge in dem Block hinzu, wo die Loks sind: Spalte "ID" beginnt mit "L".
 Beim Hinzufügen von Reisezugwagen füge in dem Block hinzu, wo die Reisezugwagen sind: Spalte "ID" beginnt mit "P".
 Beim Hinzufügen von Güterwagen füge in dem Block hinzu, wo die Güterwagen sind: Spalte "ID" beginnt mit "G".
