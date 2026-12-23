@@ -3432,6 +3432,22 @@
 
             // --- Loks-Liste ---
             const LOKS_IMG_PATH = 'data/img/loks/';
+            function _lokImgFile(entry) {
+                if (!entry) return '';
+                const id = (entry.id || '').trim();
+                const her = (entry.her || '').trim();
+                const art = (entry.art || '').trim();
+                const ord = (entry.gattung || '').trim();
+                return `${id}-${her}${art}-${ord}.png`;
+            }
+            function _pwagenImgFile(entry) {
+                if (!entry) return '';
+                return `${(entry.id || '').trim()}.png`;
+            }
+            function _gwagenImgFile(entry) {
+                if (!entry) return '';
+                return `${(entry['Id'] || entry.id || '').trim()}.png`;
+            }
             let _loksData = [];          // alle Einträge aus loks.csv
             let _loksImgCache = {};      // gattung -> true/false
             let _loksFilterNotUsed = false;  // Nur nicht verwendete Loks anzeigen
@@ -3450,24 +3466,24 @@
                     const dec = new TextDecoder('utf-8');
                     const text = dec.decode(buf);
                     const lines = text.split(/\r?\n/);
-                    const header = lines[0].split('\t').map(h => h.trim());
+                    const header = lines[0].split('\t').map(h => h.trim().replace(/^"|"$/g, ''));
                     const idxId = header.findIndex(h => h.toLowerCase() === 'id');
                     const idxEpoche = header.indexOf('Epoche');
                     const idxGat = header.indexOf('Ordnungsnummer');
                     const idxBau = header.indexOf('Gattungsbezirk');
-                    const idxDcc = -1;
-                    const idxDec = -1;
-                    const idxSch = -1;
+                    const idxDcc = header.indexOf('Adr');
+                    const idxDec = header.indexOf('Dec');
+                    const idxSch = header.indexOf('SS');
                     const idxHer = header.indexOf('Hst');
                     const idxArt = header.indexOf('Art.-Nr.');
                     const idxRbd = header.indexOf('Direktion');
                     const idxBw = header.indexOf('Bahnbetriebswerk');
-                    const idxLup = -1;
+                    const idxLup = header.findIndex(h => h.toLowerCase() === 'lüp');
                     _loksData = [];
                     for (let i = 1; i < lines.length; i++) {
                         const cols = lines[i].split('\t');
                         if (cols.length < 2) continue;
-                        const id = idxId !== -1 ? (cols[idxId] || '').trim() : '';
+                        const id = idxId !== -1 ? (cols[idxId] || '').trim().replace(/^"|"$/g, '') : '';
                         if (!id || !/^[LPG]/i.test(id)) continue;
                         _loksData.push({
                             id,
@@ -3485,13 +3501,13 @@
                         });
                     }
                     // Bilder vorab prüfen für Sortierung
-                    const uniqueGat = [...new Set(_loksData.map(e => e.gattung).filter(Boolean))];
-                    await Promise.all(uniqueGat.map(g => new Promise(resolve => {
-                        if (_loksImgCache[g] !== undefined) return resolve();
+                    await Promise.all(_loksData.filter(e => e.id.toUpperCase().startsWith('L')).map(e => new Promise(resolve => {
+                        const fn = _lokImgFile(e);
+                        if (_loksImgCache[fn] !== undefined) return resolve();
                         const img = new Image();
-                        img.onload = () => { _loksImgCache[g] = true; resolve(); };
-                        img.onerror = () => { _loksImgCache[g] = false; resolve(); };
-                        img.src = LOKS_IMG_PATH + g + '.png';
+                        img.onload = () => { _loksImgCache[fn] = true; resolve(); };
+                        img.onerror = () => { _loksImgCache[fn] = false; resolve(); };
+                        img.src = LOKS_IMG_PATH + fn;
                     })));
                     loksRender();
                 } catch (e) {
@@ -3566,25 +3582,37 @@
                         e.dataTransfer.setData('text/plain', 'lok-item');
                     };
 
-                    const imgSrc = LOKS_IMG_PATH + entry.gattung + '.png';
+                    const idType = (entry.id || '').charAt(0).toUpperCase();
+                    let imgFolder = 'loks';
+                    let imgFile = _lokImgFile(entry);
+                    let imgSrc = LOKS_IMG_PATH + imgFile;
+                    if (idType === 'P') {
+                        imgFolder = 'pwagen';
+                        imgFile = _pwagenImgFile(entry);
+                        imgSrc = PWAGEN_IMG_PATH + imgFile;
+                    } else if (idType === 'G') {
+                        imgFolder = 'gwagen';
+                        imgFile = _gwagenImgFile(entry);
+                        imgSrc = 'data/img/gwagen/' + imgFile;
+                    }
                     const img = document.createElement('img');
                     img.alt = entry.gattung || entry.id;
                     img.src = imgSrc;
                     img.onerror = function () {
                         if (!this._fallback) {
                             this._fallback = true;
-                            _loksImgCache[entry.gattung] = false;
+                            _loksImgCache[imgFile] = false;
                             // Bild verstecken und erwarteten Dateinamen anzeigen
                             this.style.display = 'none';
                             const noImg = document.createElement('div');
                             noImg.className = 'missing-img-label';
-                            noImg.textContent = 'loks/' + entry.gattung + '.png';
+                            noImg.textContent = imgFolder + '/' + imgFile;
                             this.parentNode.insertBefore(noImg, this);
                         }
                     };
                     img.onload = function () {
                         if (this._fallback) return;
-                        _loksImgCache[entry.gattung] = true;
+                        _loksImgCache[imgFile] = true;
                     };
 
                     const cap = document.createElement('div');
@@ -3637,14 +3665,14 @@
             // Cache welche Bildnamen existieren (wird beim ersten Laden befüllt)
             const _wagenImgCache = {};   // gattung -> true/false/undefined(pending)
 
-            async function wagenImgExists(gattung) {
-                if (_wagenImgCache[gattung] !== undefined) return _wagenImgCache[gattung];
+            async function wagenImgExists(id) {
+                const fn = (id || '').trim() + '.png';
+                if (_wagenImgCache[fn] !== undefined) return _wagenImgCache[fn];
                 return new Promise(resolve => {
                     const img = new Image();
-                    img.onload = () => { _wagenImgCache[gattung] = true; resolve(true); };
-                    img.onerror = () => { _wagenImgCache[gattung] = false; resolve(false); };
-                    const fileGattung = gattung.replace(/\//g, '');
-                    img.src = PWAGEN_IMG_PATH + fileGattung + '.png';
+                    img.onload = () => { _wagenImgCache[fn] = true; resolve(true); };
+                    img.onerror = () => { _wagenImgCache[fn] = false; resolve(false); };
+                    img.src = PWAGEN_IMG_PATH + fn;
                 });
             }
 
@@ -3657,36 +3685,37 @@
             async function _wagenLoadCSV_internal() {
                 window._wagenLoaded = true;
                 try {
-                    const resp = await fetch('data/rollmaterial/p.csv');
+                    const resp = await fetch('data/rollmaterial/fahrzeuge.csv');
                     const buf = await resp.arrayBuffer();
                     const dec = new TextDecoder('utf-8');
                     const text = dec.decode(buf);
                     const lines = text.split(/\r?\n/);
-                    const header = lines[0].split('\t').map(h => h.trim());
+                    const header = lines[0].split('\t').map(h => h.trim().replace(/^"|"$/g, ''));
+                    const idxId = header.findIndex(h => h.toLowerCase() === 'id');
                     const idxGat = header.indexOf('Gattung');
-                    const idxId = header.indexOf('Id');
-                    const idxHer = header.indexOf('Hersteller');
-                    const idxArt = header.indexOf('Artikelnummer');
-                    const idxLup = header.findIndex(h => h.includes('LüP') || (h.includes('L') && h.includes('P')));
+                    const idxHer = header.indexOf('Hst');
+                    const idxArt = header.indexOf('Art.-Nr.');
+                    const idxLup = header.findIndex(h => h.toLowerCase() === 'lüp');
                     _wagenData = [];
                     for (let i = 1; i < lines.length; i++) {
                         const cols = lines[i].split('\t');
                         if (cols.length < 2) continue;
-                        const gattung = (cols[idxGat] || '').trim();
+                        const id = idxId !== -1 ? (cols[idxId] || '').trim().replace(/^"|"$/g, '') : '';
+                        if (!id || !id.toUpperCase().startsWith('P')) continue;
+                        const gattung = idxGat !== -1 ? (cols[idxGat] || '').trim() : '';
                         if (!gattung) continue;
                         _wagenData.push({
                             gattung,
-                            gattungFile: gattung.replace(/\//g, ''),
+                            gattungFile: id,
                             gattungDisplay: gattung.split(';')[0],
-                            id: (cols[idxId] || '').trim(),
-                            her: (cols[idxHer] || '').trim(),
-                            art: (cols[idxArt] || '').trim(),
+                            id,
+                            her: idxHer !== -1 ? (cols[idxHer] || '').trim() : '',
+                            art: idxArt !== -1 ? (cols[idxArt] || '').trim() : '',
                             luemp: idxLup !== -1 ? (cols[idxLup] || '').trim() : ''
                         });
                     }
                     // Bilder vorab prüfen für Sortierung
-                    const uniqueGat = [...new Set(_wagenData.map(e => e.gattung))];
-                    await Promise.all(uniqueGat.map(g => wagenImgExists(g)));
+                    await Promise.all(_wagenData.map(e => wagenImgExists(e.id)));
                     wagenRender();
                     // Loks-Liste ebenfalls aktualisieren, falls schon geladen
                     if (window._loksLoaded) loksRender();
@@ -3795,27 +3824,27 @@
                         }
                     };
 
-                    const fileGattung = entry.gattungFile || entry.gattung.replace(/\//g, '');
+                    const imgFile = _pwagenImgFile(entry);
                     const displayGattung = entry.gattungDisplay || entry.gattung.split(';')[0];
-                    const imgSrc = PWAGEN_IMG_PATH + fileGattung + '.png';
+                    const imgSrc = PWAGEN_IMG_PATH + imgFile;
                     const img = document.createElement('img');
                     img.alt = displayGattung;
                     img.src = imgSrc;
                     img.onerror = function () {
                         if (!this._fallback) {
                             this._fallback = true;
-                            _wagenImgCache[entry.gattung] = false;
+                            _wagenImgCache[imgFile] = false;
                             // Bild verstecken und erwarteten Dateinamen anzeigen
                             this.style.display = 'none';
                             const noImg = document.createElement('div');
                             noImg.className = 'missing-img-label';
-                            noImg.textContent = 'pwagen/' + fileGattung + '.png';
+                            noImg.textContent = 'pwagen/' + imgFile;
                             this.parentNode.insertBefore(noImg, this);
                         }
                     };
                     img.onload = function () {
                         if (this._fallback) return;
-                        _wagenImgCache[entry.gattung] = true;
+                        _wagenImgCache[imgFile] = true;
                     };
 
                     const cap = document.createElement('div');
@@ -3960,7 +3989,8 @@
                     const gattungVal = entry['Gattung'] || '';
                     const gattungbeziVal = entry['Gattungsbezi'] || '';
                     const displayGattung = `${gattungVal} ${gattungbeziVal} ${entry['Wagennummer'] || ''}`.trim();
-                    const imgSrc = `data/img/gwagen/${gattungVal}-${gattungbeziVal}.png`;
+                    const gImgFile = _gwagenImgFile(entry);
+                    const imgSrc = `data/img/gwagen/${gImgFile}`;
 
                     const img = document.createElement('img');
                     img.alt = displayGattung;
@@ -3972,7 +4002,7 @@
                             this.style.display = 'none';
                             const noImg = document.createElement('div');
                             noImg.className = 'missing-img-label';
-                            noImg.textContent = `gwagen/${gattungVal}-${gattungbeziVal}.png`;
+                            noImg.textContent = `gwagen/${gImgFile}`;
                             this.parentNode.insertBefore(noImg, this);
                         }
                     };
@@ -4167,10 +4197,10 @@
                             img.style.verticalAlign = 'bottom';
                             img.style.margin = '0';
                             if (v.type === 'lok') {
-                                img.src = LOKS_IMG_PATH + (ae.gattung || '') + '.png';
+                                img.src = LOKS_IMG_PATH + _lokImgFile(ae);
                                 img.onerror = function () { if (!this._fb) { this._fb = true; this.src = LOKS_IMG_PATH + 'rangierlok.gif'; } };
                             } else {
-                                img.src = PWAGEN_IMG_PATH + (ae.gattungFile || ae.gattung.replace(/\//g, '')) + '.png';
+                                img.src = PWAGEN_IMG_PATH + _pwagenImgFile(ae);
                                 img.onerror = function () { if (!this._fb) { this._fb = true; this.src = PWAGEN_IMG_PATH + 'Unbekannt.png'; } };
                             }
                             if (v.mirrored) img.style.transform = 'scaleX(-1)';
@@ -4765,7 +4795,7 @@
                     if (idx === (vObj.activeIndex || 0)) item.classList.add('active');
 
                     const img = document.createElement('img');
-                    img.src = LOKS_IMG_PATH + alt.gattung + '.png';
+                    img.src = LOKS_IMG_PATH + _lokImgFile(alt);
                     if (vObj.mirrored) img.classList.add('mirrored');
 
                     const lbl = document.createElement('span');
@@ -5404,9 +5434,9 @@
                         };
 
                         let imgSrc = '';
-                        if (v.type === 'wagen') imgSrc = PWAGEN_IMG_PATH + (activeEntry.gattungFile || activeEntry.gattung.replace(/\//g, '')) + '.png';
-                        else if (v.type === 'g') imgSrc = `data/img/gwagen/${activeEntry['Gattung'] || ''}-${activeEntry['Gattungsbezi'] || ''}.png`;
-                        else if (v.type === 'lok') imgSrc = LOKS_IMG_PATH + (activeEntry.gattung || activeEntry.id) + '.png';
+                        if (v.type === 'wagen') imgSrc = PWAGEN_IMG_PATH + _pwagenImgFile(activeEntry);
+                        else if (v.type === 'g') imgSrc = `data/img/gwagen/${_gwagenImgFile(activeEntry)}`;
+                        else if (v.type === 'lok') imgSrc = LOKS_IMG_PATH + _lokImgFile(activeEntry);
                         const img = document.createElement('img');
                         img.src = imgSrc;
                         if (v.mirrored) img.classList.add('mirrored');
