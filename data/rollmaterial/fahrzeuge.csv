@@ -61,7 +61,7 @@ L41	II	DRG	85		85 001	Karlsruhe	Freiburg	Tr	11455.0	-		102		01.10.2019	84	ebay		
 L42	II	DRG	86		86 436			Fl	781101	x		97		26.10.2022	167	1zu160								Ohne	-	-
 L111	III	DR	86		86 184	Dresden	Riesa	Fl	F7087	-	x	87		31.12.2015	90	ebay								Ohne	-	-
 L112	IV	DR	86		86 1001-6			Fl	931002	-		87		07.11.2024	90	ebay					931002			Ohne	-	-
-L113	I	KBayStsB	(R3/3)		4769			Tr	12255	-	x	60		22.07.2022	100	1zu160						33	DH�€?	Ohne	x	-
+L113	I	KBayStsB	(R3/3)		4769			Tr	12255	-	x	60		22.07.2022	100	1zu160						33	DH�€?	Ohne	x	-
 L43	II	DRG	89^7^ (R^3^/_3_)		89 707	München	München Hbf	Tr	11422.0	-		60		24.11.2019	44	ebay					11422	89	DCX76z	Ohne	-	-
 L44	II	DRG	89^74-75^ (T3)		89 7493	Stettin	Stettin	Ar	2220	-		54		27.09.1999	49	MBW								Ohne	-	-
 L114	I	KPEV	(T9^3^)		7337	Berlin		Fl	781202	-	x	68		14.03.2025	64	ebay					781202			Ohne	-	-
@@ -624,6 +624,8 @@ P395	IV	DR	DBmu									167		26.09.2017	32	besserepreise			-
 P396"	IV	DR	DBvx		50 50 26-25 467-0							121		16.11.2012	34				-		13389					
 P397	IV	DR	DBvx		50 50 26-25 468-8							121							-		13389					
 P398	IV	DR	DBvq		50 50 26-12 085-5							121		18.10.2018	36				-		13392					
+P442	IV	DR	DBx		50 50 26-25 458-9			HN	4519			171,5	x	20.12.2026	47,45	Modellbau Nießen										
+P443	IV	DR	DBx		50 50 26-25 457-1			HN	4519			171,5	x	20.12.2026	47,45	Modellbau Nießen										
 P399	IV	DR	DBva		50 50 26-12 086-3							104,5		18.10.2018	36				-		13392					
 P400	IV	DR	DBva		50 50 26-12 087-1							104,5							-		13392					
 P401	IV	DR	DBvq		50 50 26-12 088-9							121							-		13392					
