@@ -30,7 +30,7 @@
             flex-direction: column;
         }
 
-        /* â”€â”€ Unified Tab-View â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* ── Unified Tab-View ─────────────────────────────────────── */
         #tab-view {
             flex: 1 1 0;
             min-height: 0;
@@ -671,7 +671,7 @@
             white-space: nowrap;
         }
 
-        /* Top track: apex at left:80px â€” route to the right, countdown to the left */
+        /* Top track: apex at left:80px — route to the right, countdown to the left */
         #route-top {
             left: 96px;
             text-align: left;
@@ -682,7 +682,7 @@
             text-align: right;
         }
 
-        /* Bottom track: apex at right:80px â€” route to the left, countdown to the right */
+        /* Bottom track: apex at right:80px — route to the left, countdown to the right */
         #route-bottom {
             right: 96px;
             text-align: right;
@@ -791,7 +791,7 @@
             transform-origin: center bottom;
         }
 
-        /* --- KontextmenÃ¼ --- */
+        /* --- Kontextmenü --- */
         #ctx-menu,
         #garnitur-ctx-menu {
             position: fixed;
@@ -812,7 +812,7 @@
             display: block;
         }
 
-        /* --- Lok Alternativen MenÃ¼ --- */
+        /* --- Lok Alternativen Menü --- */
         .lok-alt-btn {
             position: absolute;
             top: -22px;
@@ -879,7 +879,7 @@
             white-space: nowrap;
         }
 
-        /* --- Magazin-Popup-MenÃ¼ --- */
+        /* --- Magazin-Popup-Menü --- */
         #magazin-menu {
             position: fixed;
             z-index: 9999;
@@ -953,7 +953,7 @@
             color: #1a56db;
         }
 
-        /* â”€â”€ Wagen-View â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* ── Wagen-View ──────────────────────────────────── */
         #wagen-filter-bar {
             display: flex;
             flex-wrap: wrap;
@@ -1069,7 +1069,7 @@
             overflow: hidden;
         }
 
-        /* â”€â”€ Loks-View â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* ── Loks-View ──────────────────────────────────── */
         #rm-loks-view {
             display: flex;
             flex-direction: column;
@@ -1288,7 +1288,7 @@
             transform: scaleX(-1);
         }
 
-        /* â”€â”€ Rollmaterial Inventar-Tabelle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        /* ── Rollmaterial Inventar-Tabelle ──────────────────────────── */
         .inv-filter-bar {
             display: flex;
             flex-wrap: wrap;
@@ -1699,7 +1699,7 @@
             background: #2b589d;
         }
 
-        /* G-Tabelle: GruppenkÃ¶pfe und ausgeblendet */
+        /* G-Tabelle: Gruppenköpfe und ausgeblendet */
         .inv-g-group-header td {
             background: #d4e2f0 !important;
             font-weight: bold;
@@ -1765,7 +1765,7 @@
         <div id="tab-bar">
             <button class="main-tab" id="tab-btn-stellwerk" onclick="switchMainTab('stellwerk')"
                 title="Stellwerk anzeigen">Stellwerk<span class="tab-pin" id="pin-stellwerk"
-                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                     onclick="event.stopPropagation(); toggleTabPin('stellwerk');"><svg
                         xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
                         fill="currentColor">
@@ -1773,8 +1773,8 @@
                             d="M17 4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h1v5.586l-1.707 1.707A1 1 0 0 0 8 15h3v5a1 1 0 0 0 2 0v-5h3a1 1 0 0 0 .707-1.707L15 11.586V7h1a1 1 0 0 0 1-1V4z" />
                     </svg></span></button>
             <button class="main-tab active" id="tab-btn-bereiche" onclick="switchMainTab('bereiche')"
-                title="FahrplÃ¤ne und ZugbildungsplÃ¤ne anzeigen">Fpl und Zp<span class="tab-pin" id="pin-bereiche"
-                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                title="Fahrpläne und Zugbildungspläne anzeigen">Fpl und Zp<span class="tab-pin" id="pin-bereiche"
+                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                     onclick="event.stopPropagation(); toggleTabPin('bereiche');"><svg xmlns="http://www.w3.org/2000/svg"
                         width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                         <path
@@ -1782,7 +1782,7 @@
                     </svg></span></button>
             <button class="main-tab" id="tab-btn-kbs" onclick="switchMainTab('kbs')"
                 title="Kursbuchstrecken anzeigen">KBS<span class="tab-pin" id="pin-kbs"
-                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                     onclick="event.stopPropagation(); toggleTabPin('kbs');"><svg xmlns="http://www.w3.org/2000/svg"
                         width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                         <path
@@ -1790,7 +1790,7 @@
                     </svg></span></button>
             <button class="main-tab" id="tab-btn-netz" onclick="switchMainTab('netz')"
                 title="Netzplan anzeigen">Netz<span class="tab-pin" id="pin-netz"
-                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                     onclick="event.stopPropagation(); toggleTabPin('netz');"><svg xmlns="http://www.w3.org/2000/svg"
                         width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                         <path
@@ -1798,7 +1798,7 @@
                     </svg></span></button>
             <button class="main-tab" id="tab-btn-modellgarnituren" onclick="switchMainTab('modellgarnituren')"
                 title="Modellgarnituren anzeigen">Modellgarnituren<span class="tab-pin" id="pin-modellgarnituren"
-                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                     onclick="event.stopPropagation(); toggleTabPin('modellgarnituren');"><svg
                         xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
                         fill="currentColor">
@@ -1807,7 +1807,7 @@
                     </svg></span></button>
             <button class="main-tab" id="tab-btn-rollmaterial" onclick="switchMainTab('rollmaterial')"
                 title="Rollmaterial-Inventar anzeigen">Rollmaterial<span class="tab-pin" id="pin-rollmaterial"
-                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                     onclick="event.stopPropagation(); toggleTabPin('rollmaterial');"><svg
                         xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
                         fill="currentColor">
@@ -1865,7 +1865,7 @@
                 </div>
             </div>
 
-            <!-- Panel: Bereiche 1â€“5 -->
+            <!-- Panel: Bereiche 1–5 -->
             <div class="tab-panel active" id="panel-bereiche">
                 <div id="four-cols-container">
                     <!-- Bereich 1: v/n Halle (Ankunft) -->
@@ -1886,7 +1886,7 @@
                                 <span class="col-tab active" data-tab="laufweg"
                                     onclick="switchTab(2, 'laufweg')">Laufweg</span>
                                 <span class="tab-pin" id="pin-sub-fplzp-laufweg"
-                                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                                     onclick="toggleSubTabPin('fplzp','laufweg');"><svg
                                         xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
                                         fill="currentColor">
@@ -1895,7 +1895,7 @@
                                     </svg></span>
                                 <span class="col-tab" data-tab="zp" onclick="switchTab(2, 'zp')">Zp</span>
                                 <span class="tab-pin" id="pin-sub-fplzp-zp"
-                                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                                     onclick="toggleSubTabPin('fplzp','zp');"><svg xmlns="http://www.w3.org/2000/svg"
                                         width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                                         <path
@@ -1952,7 +1952,7 @@
                     <ul class="kbs-list" id="kbs-list-container"></ul>
                 </div>
                 <div id="kbs-col-mid">
-                    <div id="kbs-stations-header" class="kbs-header">BahnhÃ¶fe</div>
+                    <div id="kbs-stations-header" class="kbs-header">Bahnhöfe</div>
                     <div style="overflow-y: auto; flex: 1;">
                         <table id="kbs-stations-container" class="kbs-stations-table">
                             <thead>
@@ -1970,7 +1970,7 @@
                         <div class="col-header-row1" style="justify-content: center; display: flex;">
                             <span class="col-tab active" id="kbs-tab-orm" onclick="switchKbsMapTab('orm')">Karte</span>
                             <span class="tab-pin" id="pin-sub-kbs-orm"
-                                title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                                title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                                 onclick="toggleSubTabPin('kbs','orm');"><svg xmlns="http://www.w3.org/2000/svg"
                                     width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                                     <path
@@ -1978,7 +1978,7 @@
                                 </svg></span>
                             <span class="col-tab" id="kbs-tab-img" onclick="switchKbsMapTab('img')">KBS-Karte</span>
                             <span class="tab-pin" id="pin-sub-kbs-img"
-                                title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                                title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                                 onclick="toggleSubTabPin('kbs','img');"><svg xmlns="http://www.w3.org/2000/svg"
                                     width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                                     <path
@@ -2042,7 +2042,7 @@
                             <div class="col-header-row1">
                                 <span class="col-tab active" id="rm-tab-loks" onclick="switchMgTab('loks')">Loks</span>
                                 <span class="tab-pin" id="pin-sub-mg-loks"
-                                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                                     onclick="toggleSubTabPin('mg','loks');"><svg xmlns="http://www.w3.org/2000/svg"
                                         width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                                         <path
@@ -2050,7 +2050,7 @@
                                     </svg></span>
                                 <span class="col-tab" id="rm-tab-wagen" onclick="switchMgTab('wagen')">P</span>
                                 <span class="tab-pin" id="pin-sub-mg-wagen"
-                                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                                     onclick="toggleSubTabPin('mg','wagen');"><svg xmlns="http://www.w3.org/2000/svg"
                                         width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                                         <path
@@ -2058,7 +2058,7 @@
                                     </svg></span>
                                 <span class="col-tab" id="rm-tab-g" onclick="switchMgTab('g')">G</span>
                                 <span class="tab-pin" id="pin-sub-mg-g"
-                                    title="Anpinnen, um diesen Tab beim Neustart standardmÃ¤ÃŸig zu Ã¶ffnen"
+                                    title="Anpinnen, um diesen Tab beim Neustart standardmäßig zu öffnen"
                                     onclick="toggleSubTabPin('mg','g');"><svg xmlns="http://www.w3.org/2000/svg"
                                         width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                                         <path
@@ -2080,7 +2080,7 @@
                                         <button class="gat-btn active loks-type-btn" data-type="g"
                                             onclick="loksToggleType(this)">G</button>
                                     </div>
-                                    <input type="text" id="loks-text-filter" placeholder="Sucheâ€¦"
+                                    <input type="text" id="loks-text-filter" placeholder="Suche…"
                                         title="Freitext-Filter" oninput="loksApplyFilter()">
                                     <select id="loks-garnitur-filter" onchange="loksApplyFilter()"
                                         style="font-size:11px; margin-right:5px; height: 20px;">
@@ -2093,7 +2093,7 @@
                                         Nicht verw.
                                     </button>
                                     <button id="loks-reset-btn" onclick="loksResetFilter()"
-                                        title="Filter zurÃ¼cksetzen">
+                                        title="Filter zurücksetzen">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round">
@@ -2110,7 +2110,7 @@
                             <div id="rm-wagen-view">
                                 <!-- Filter-Bar -->
                                 <div id="wagen-filter-bar">
-                                    <input type="text" id="wagen-text-filter" placeholder="Sucheâ€¦"
+                                    <input type="text" id="wagen-text-filter" placeholder="Suche…"
                                         title="Freitext-Filter" oninput="wagenApplyFilter()">
                                     <select id="wagen-garnitur-filter" onchange="wagenApplyFilter()"
                                         style="font-size:11px; margin-right:5px; height: 20px;">
@@ -2134,16 +2134,16 @@
                                     <button class="wagen-gat-btn" data-gat="WL"
                                         onclick="wagenToggleGat(this)">WL</button>
                                     <button class="wagen-gat-btn" data-gat="i" onclick="wagenToggleGat(this)">i</button>
-                                    <button class="wagen-gat-btn" data-gat="Ã¼"
-                                        onclick="wagenToggleGat(this)">Ã¼</button>
+                                    <button class="wagen-gat-btn" data-gat="ü"
+                                        onclick="wagenToggleGat(this)">ü</button>
                                     <button class="wagen-gat-btn" data-gat="6" onclick="wagenToggleGat(this)">6</button>
                                     <button class="wagen-gat-btn" data-gat="4" onclick="wagenToggleGat(this)">4</button>
                                     <button class="wagen-gat-btn" data-gat="3" onclick="wagenToggleGat(this)">3</button>
                                     <button class="wagen-gat-btn" data-gat="2" onclick="wagenToggleGat(this)">2</button>
                                     <button class="wagen-gat-btn" data-gat="pr"
                                         onclick="wagenToggleGat(this)">pr</button>
-                                    <button class="wagen-gat-btn" data-gat="wÃ¼"
-                                        onclick="wagenToggleGat(this)">wÃ¼</button>
+                                    <button class="wagen-gat-btn" data-gat="wü"
+                                        onclick="wagenToggleGat(this)">wü</button>
                                     <button class="wagen-gat-btn" data-gat="bay"
                                         onclick="wagenToggleGat(this)">bay</button>
                                     <button class="wagen-gat-btn" data-gat="Einh"
@@ -2153,7 +2153,7 @@
                                         Nicht verw.
                                     </button>
                                     <button id="wagen-reset-btn" onclick="wagenResetFilter()"
-                                        title="Filter zurÃ¼cksetzen">
+                                        title="Filter zurücksetzen">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round">
@@ -2172,7 +2172,7 @@
                                 <!-- G Filter-Bar -->
                                 <div id="g-filter-bar"
                                     style="display:flex; align-items:center; gap:5px; padding:5px; background:#f0f0f0; border-bottom:1px solid #ccc;">
-                                    <input type="text" id="g-text-filter" placeholder="Sucheâ€¦" title="Freitext-Filter"
+                                    <input type="text" id="g-text-filter" placeholder="Suche…" title="Freitext-Filter"
                                         oninput="gApplyFilter()">
                                     <select id="g-garnitur-filter" onchange="gApplyFilter()"
                                         style="font-size:11px; margin-right:5px; height: 20px;">
@@ -2184,7 +2184,7 @@
                                         title="Nur nicht verwendete G-Wagen anzeigen">
                                         Nicht verw.
                                     </button>
-                                    <button id="g-reset-btn" onclick="gResetFilter()" title="Filter zurÃ¼cksetzen">
+                                    <button id="g-reset-btn" onclick="gResetFilter()" title="Filter zurücksetzen">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round">
@@ -2201,12 +2201,12 @@
                         </div>
                     </div>
                     <div class="col-resizer" id="mg-resizer"></div>
-                    <!-- ZÃ¼ge Bereich -->
+                    <!-- Züge Bereich -->
                     <div class="col-pane" id="mg-col-zuege" style="width: 85%;">
                         <div class="col-header">
                             <div class="col-header-row1 center">
                                 <button id="filter-no-mag-btn" onclick="toggleNoMagFilter()"
-                                    title="ZÃ¼ge ohne Magazin zeigen"
+                                    title="Züge ohne Magazin zeigen"
                                     style="margin-right:5px; cursor:pointer; font-size:11px; padding:2px 4px; display:inline-flex; align-items:center; background:transparent; border:1px solid #ccc; border-radius:3px; vertical-align:middle;">
                                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2219,17 +2219,17 @@
                                     </svg>
                                 </button>
                                 <button id="mg-mode-toggle-btn" onclick="toggleMgMode()"
-                                    title="Zwischen ZÃ¼gen und Magazinen umschalten"
+                                    title="Zwischen Zügen und Magazinen umschalten"
                                     style="margin-right:10px; cursor:pointer; font-size:11px; padding:2px 4px; vertical-align:middle;">&#8644;
                                     Magazine</button>
                                 <strong id="garnituren-title"
                                     style="vertical-align:middle;">Modellzuggarnituren</strong>
                                 <span id="mg-garnituren-controls" style="display:flex; align-items:center;">
-                                    <button onclick="addGarnitur()" title="Garnitur hinzufÃ¼gen"
+                                    <button onclick="addGarnitur()" title="Garnitur hinzufügen"
                                         style="margin-left:10px; cursor:pointer;">+</button>
                                     <button id="garnitur-save-btn" onclick="saveGarnituren()"
                                         title="Garnituren speichern"
-                                        style="margin-left:5px; cursor:pointer;">â¬‡</button>
+                                        style="margin-left:5px; cursor:pointer;">⬇</button>
                                     <label title="E-Loks aus Lokstapeln bevorzugen"
                                         style="margin-left:10px; font-size:11px; cursor:pointer; user-select:none; display:flex; align-items:center; gap:3px;">
                                         <input type="checkbox" id="garnitur-etraktion"
@@ -2244,15 +2244,15 @@
                             <!-- Filterzeile, ausgerichtet an Garnitur-Kopf und -Track -->
                             <div id="mg-garnituren-filter-bar"
                                 style="display:flex; align-items:center; gap:4px; padding:4px 5px 4px; background:#e0e0e0; border-top:1px solid #ccc;">
-                                <input type="text" id="garnituren-filter" placeholder="Nr., Name, &gt;100â€¦"
+                                <input type="text" id="garnituren-filter" placeholder="Nr., Name, &gt;100…"
                                     oninput="window._garniturFilterText = this.value; renderGarnituren();"
-                                    title="Filtern nach ID, Name â€” oder &gt;100 / &lt;50 fÃ¼r LÃ¤nge in cm"
+                                    title="Filtern nach ID, Name — oder &gt;100 / &lt;50 für Länge in cm"
                                     style="width:80px; min-width:80px; box-sizing:border-box; font-size:11px; padding:2px 5px; border:1px solid #bbb; border-radius:3px;">
-                                <input type="text" id="garnituren-vehicle-filter" placeholder="Gattung Lok / Wagenâ€¦"
+                                <input type="text" id="garnituren-vehicle-filter" placeholder="Gattung Lok / Wagen…"
                                     oninput="window._garniturVehicleFilter = this.value; renderGarnituren();"
                                     title="Filtert Garnituren, die eine Lok oder einen Wagen dieser Gattung enthalten"
                                     style="width:160px; box-sizing:border-box; font-size:11px; padding:2px 5px; border:1px solid #bbb; border-radius:3px;">
-                                <button onclick="resetGarniturFilter()" title="Filter zurÃ¼cksetzen"
+                                <button onclick="resetGarniturFilter()" title="Filter zurücksetzen"
                                     style="padding:2px 6px; font-size:13px; border:1px solid #bbb; border-radius:3px; cursor:pointer; background:#fff; line-height:1;">&#x21BA;</button>
                             </div>
                         </div>
@@ -2266,8 +2266,8 @@
                                 <thead>
                                     <tr>
                                         <th style="width:1%; white-space:nowrap;">Magazin</th>
-                                        <th style="text-align:right; width:1%; white-space:nowrap;">LÃ¤nge</th>
-                                        <th style="text-align:right; width:1%; white-space:nowrap;">ZuglÃ¤nge</th>
+                                        <th style="text-align:right; width:1%; white-space:nowrap;">Länge</th>
+                                        <th style="text-align:right; width:1%; white-space:nowrap;">Zuglänge</th>
                                         <th style="width:97%;">Zugvorschau</th>
                                     </tr>
                                 </thead>
@@ -2400,11 +2400,11 @@
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
-                        <span title="Mit Mausrad Ã¤ndern"><span class="clock-part fw-bold" id="clock-h"
-                                title="Mit Mausrad Ã¤ndern">12</span>.<span class="clock-part fw-bold" id="clock-m"
-                                title="Mit Mausrad Ã¤ndern">00</span>:<span class="clock-part"
+                        <span title="Mit Mausrad ändern"><span class="clock-part fw-bold" id="clock-h"
+                                title="Mit Mausrad ändern">12</span>.<span class="clock-part fw-bold" id="clock-m"
+                                title="Mit Mausrad ändern">00</span>:<span class="clock-part"
                                 id="clock-s">00</span></span>
-                        <span title="NÃ¤chste Zugfahrt" style="display: flex; align-items: center;">
+                        <span title="Nächste Zugfahrt" style="display: flex; align-items: center;">
                             <svg id="skip-next" style="cursor: pointer; margin-left: 5px;" width="20" height="20"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
@@ -2414,7 +2414,7 @@
                         </span>
                     </div>
                     <div id="multiplier-widget" style="display: flex; align-items: center; gap: 5px;"
-                        title="Mit Mausrad Ã¤ndern">
+                        title="Mit Mausrad ändern">
                         <svg id="icon-mul" style="cursor: pointer;" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round">
@@ -2428,13 +2428,13 @@
 
                 <div class="controls-right">
                     <label
-                        title="Obwohl weder Anhalter noch Dresdner Bahn elektrifiziert waren, dennoch E-Loks fahren lassen, sofern diese Option gewÃ¤hlt ist."><input
+                        title="Obwohl weder Anhalter noch Dresdner Bahn elektrifiziert waren, dennoch E-Loks fahren lassen, sofern diese Option gewählt ist."><input
                             type="checkbox" id="etraktion-checkbox" onchange="applyETraktion(this.checked)">
                         E-Traktion</label>
                 </div>
             </div>
             <div id="tracks-area" style="position: relative;">
-                <!-- Kompaktes Baustellenschild Overlay fÃ¼r Berlin Anhalter Bf -->
+                <!-- Kompaktes Baustellenschild Overlay für Berlin Anhalter Bf -->
                 <div id="baustelle-anhalter-overlay"
                     style="display: none; position: absolute; inset: 0; background: rgba(244, 244, 244, 0.92); z-index: 100; justify-content: center; align-items: center;">
                     <div
@@ -2471,20 +2471,20 @@
             </div>
         </div>
 
-        <!-- KontextmenÃ¼ -->
+        <!-- Kontextmenü -->
         <div id="ctx-menu">
             <div class="ctx-item" id="ctx-item-jumptime">&#9201; Zeit auf diesen Zug</div>
         </div>
 
-        <!-- Garnitur-KontextmenÃ¼ -->
+        <!-- Garnitur-Kontextmenü -->
         <div id="garnitur-ctx-menu">
-            <div class="ctx-item" id="gctx-insert-before">â†‘ EinfÃ¼gen davor</div>
-            <div class="ctx-item" id="gctx-insert-after">â†“ EinfÃ¼gen danach</div>
+            <div class="ctx-item" id="gctx-insert-before">↑ Einfügen davor</div>
+            <div class="ctx-item" id="gctx-insert-after">↓ Einfügen danach</div>
         </div>
 
-        <!-- Lok Alternativen MenÃ¼ -->
+        <!-- Lok Alternativen Menü -->
         <div id="lok-alt-menu"></div>
-        <!-- Magazin-Zuordnungs-MenÃ¼ -->
+        <!-- Magazin-Zuordnungs-Menü -->
         <div id="magazin-menu"></div>
 
 
@@ -2625,7 +2625,7 @@
             }
             requestAnimationFrame(tickSimulation);
 
-            // --- Toggle-Control fÃ¼r BahnhÃ¶fe ohne Zughalt (global, fÃ¼r alle Karten) ---
+            // --- Toggle-Control für Bahnhöfe ohne Zughalt (global, für alle Karten) ---
             window.addNonStopToggleControl = function (m, renderCb) {
                 if (m.nonStopToggleControl) return;
                 const ToggleControl = L.Control.extend({
@@ -2735,7 +2735,7 @@
                 const tbody = stationsContainer.querySelector('tbody');
                 tbody.innerHTML = '';
                 const header = document.getElementById('kbs-stations-header');
-                header.textContent = 'BahnhÃ¶fe KBS ' + kbsId;
+                header.textContent = 'Bahnhöfe KBS ' + kbsId;
 
                 const stations = window._kbsMap[kbsId] || [];
                 // Sort by km
@@ -2894,9 +2894,9 @@
                 }
             }
 
-            // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ─────────────────────────────────────────────────────────────────────
             // NETZ-KARTE mit animierten Zugstandorten
-            // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ─────────────────────────────────────────────────────────────────────
 
             // Hilfsfunktion: "HH.MM" -> Minuten seit Mitternacht
             function netzTimeToMin(tStr) {
@@ -2918,7 +2918,7 @@
                 return '#555';
             }
 
-            // Gattungsfilter: passt die gewÃ¤hlte Gattung zum Zug?
+            // Gattungsfilter: passt die gewählte Gattung zum Zug?
             function netzGattungMatch(gattung, filter) {
                 if (filter === 'alle') return true;
                 const g = (gattung || '').trim();
@@ -2926,8 +2926,8 @@
                 return g === filter;
             }
 
-            // Zugposition fÃ¼r simTime (Minuten) berechnen
-            // RÃ¼ckgabe: {lat, lon, bf1, bf2, anteil, gattung} oder null
+            // Zugposition für simTime (Minuten) berechnen
+            // Rückgabe: {lat, lon, bf1, bf2, anteil, gattung} oder null
             function getZugPosition(zugNr, simMin) {
                 const rows = window._fahrplanMap ? window._fahrplanMap[zugNr] : null;
                 if (!rows || rows.length === 0) return null;
@@ -2942,7 +2942,7 @@
 
                     if (ank !== null && abf !== null) {
                         const lo = Math.min(ank, abf), hi = Math.max(ank, abf);
-                        // MitternachtsÃ¼bergang: modulo-Vergleich
+                        // Mitternachtsübergang: modulo-Vergleich
                         const inStation = (simMin >= lo && simMin <= hi)
                             || (lo > hi && (simMin >= lo || simMin <= hi));
                         if (inStation) {
@@ -2952,14 +2952,14 @@
                         }
                     }
 
-                    // Zwischen diesem und dem nÃ¤chsten Halt
+                    // Zwischen diesem und dem nächsten Halt
                     if (i < rows.length - 1) {
                         const r2 = rows[i + 1];
                         const dep = netzTimeToMin(r.abfahrt || r.ankunft);
                         const arr = netzTimeToMin(r2.ankunft || r2.abfahrt);
                         if (dep === null || arr === null) continue;
 
-                        // Fahrtdauer (MitternachtsÃ¼bergang beachten)
+                        // Fahrtdauer (Mitternachtsübergang beachten)
                         let dauer = arr - dep;
                         if (dauer <= 0) dauer += 1440;
 
@@ -3045,7 +3045,7 @@
             // Zug-Marker-Map: ZugNr -> {marker, lastPos}
             window._netz_zugMarkers = {};
 
-            // Tooltip-Text fÃ¼r einen Zug
+            // Tooltip-Text für einen Zug
             function buildNetzZugTooltip(zugNr, pos, gattung) {
                 const g = (gattung || '').trim();
                 let tt = '<b>' + g + ' ' + zugNr + '</b>';
@@ -3077,7 +3077,7 @@
                 const zugFilter = (document.getElementById('netz-filter-zug')
                     ? document.getElementById('netz-filter-zug').value.trim().toLowerCase() : '');
 
-                // Welche KBS-Segmente werden von passenden ZÃ¼gen benutzt?
+                // Welche KBS-Segmente werden von passenden Zügen benutzt?
                 const usedEdges = new Set();
                 const usedStations = new Set();
 
@@ -3163,7 +3163,7 @@
                     // Bahnhof-Marker: unsichtbar, aber Tooltip erscheint beim Hover
                     pts.forEach(({ bahnhof, ll }) => {
                         if (markersDone[bahnhof]) return;
-                        // Unsichtbarer Marker â€“ nur fÃ¼r Tooltip-Interaktion
+                        // Unsichtbarer Marker – nur für Tooltip-Interaktion
                         L.circleMarker(ll, {
                             radius: 6,
                             color: 'transparent',
@@ -3196,7 +3196,7 @@
                 const simMin = clockH * 60 + clockM;
                 let activeCount = 0;
 
-                // Zugmarker-Layer anlegen wenn nÃ¶tig
+                // Zugmarker-Layer anlegen wenn nötig
                 if (!window._netz_zugLayer) {
                     window._netz_zugLayer = L.layerGroup().addTo(window._netz_map);
                 }
@@ -3241,7 +3241,7 @@
                                 }
                             } else {
                                 // Gleichschenkliges fast gleichseitiges Dreieck als SVG DivIcon
-                                const s = 14; // halbe SeitenlÃ¤nge
+                                const s = 14; // halbe Seitenlänge
                                 const svgIcon = L.divIcon({
                                     className: '',
                                     iconSize: [s * 2, s * 2],
@@ -3260,7 +3260,7 @@
                                 window._netz_zugMarkers[zugNr] = m;
                             }
                         } else {
-                            // Zug gerade nicht aktiv â†’ Marker entfernen
+                            // Zug gerade nicht aktiv → Marker entfernen
                             if (window._netz_zugMarkers[zugNr]) {
                                 window._netz_zugMarkers[zugNr].remove();
                                 delete window._netz_zugMarkers[zugNr];
@@ -3269,7 +3269,7 @@
                     }
                 }
 
-                // Marker entfernen fÃ¼r ZÃ¼ge die nicht mehr im Filter sind
+                // Marker entfernen für Züge die nicht mehr im Filter sind
                 for (const zugNr in window._netz_zugMarkers) {
                     if (!seenZuege.has(zugNr)) {
                         window._netz_zugMarkers[zugNr].remove();
@@ -3279,7 +3279,7 @@
 
                 // Status
                 const statusEl = document.getElementById('netz-status');
-                if (statusEl) statusEl.textContent = activeCount + ' ZÃ¼ge aktiv';
+                if (statusEl) statusEl.textContent = activeCount + ' Züge aktiv';
             }
 
             function initNetzMap() {
@@ -3294,7 +3294,7 @@
                     attributionControl: false
                 });
 
-                // Kein Kartenhintergrund mehr gewÃ¼nscht
+                // Kein Kartenhintergrund mehr gewünscht
                 mapEl.style.backgroundColor = '#f0f0f0';
 
                 window._netz_zugLayer = L.layerGroup().addTo(window._netz_map);
@@ -3425,14 +3425,14 @@
                     document.getElementById('rm-wagen-view').style.display = 'flex';
                 }
 
-                // Beide Tabs benÃ¶tigen die Garnituren fÃ¼r die Anzeige auf der rechten Seite,
-                // loadGarnituren lÃ¤dt intern auch loksLoadCSV und wagenLoadCSV mit.
+                // Beide Tabs benötigen die Garnituren für die Anzeige auf der rechten Seite,
+                // loadGarnituren lädt intern auch loksLoadCSV und wagenLoadCSV mit.
                 loadGarnituren();
             };
 
             // --- Loks-Liste ---
             const LOKS_IMG_PATH = 'data/img/loks/';
-            let _loksData = [];          // alle EintrÃ¤ge aus loks.csv
+            let _loksData = [];          // alle Einträge aus loks.csv
             let _loksImgCache = {};      // gattung -> true/false
             let _loksFilterNotUsed = false;  // Nur nicht verwendete Loks anzeigen
 
@@ -3484,7 +3484,7 @@
                             luemp: idxLup !== -1 ? (cols[idxLup] || '').trim() : ''
                         });
                     }
-                    // Bilder vorab prÃ¼fen fÃ¼r Sortierung
+                    // Bilder vorab prüfen für Sortierung
                     const uniqueGat = [...new Set(_loksData.map(e => e.gattung).filter(Boolean))];
                     await Promise.all(uniqueGat.map(g => new Promise(resolve => {
                         if (_loksImgCache[g] !== undefined) return resolve();
@@ -3630,11 +3630,11 @@
 
             // --- Wagen-Liste ---
             const PWAGEN_IMG_PATH = 'data/img/pwagen/';
-            let _wagenData = [];          // alle EintrÃ¤ge aus p.csv
+            let _wagenData = [];          // alle Einträge aus p.csv
             let _wagenGatFilter = new Set(); // aktive Token
             let _wagenFilterNotUsed = false; // Nur nicht verwendete Wagen anzeigen
 
-            // Cache welche Bildnamen existieren (wird beim ersten Laden befÃ¼llt)
+            // Cache welche Bildnamen existieren (wird beim ersten Laden befüllt)
             const _wagenImgCache = {};   // gattung -> true/false/undefined(pending)
 
             async function wagenImgExists(gattung) {
@@ -3667,7 +3667,7 @@
                     const idxId = header.indexOf('Id');
                     const idxHer = header.indexOf('Hersteller');
                     const idxArt = header.indexOf('Artikelnummer');
-                    const idxLup = header.findIndex(h => h.includes('LÃ¼P') || (h.includes('L') && h.includes('P')));
+                    const idxLup = header.findIndex(h => h.includes('LüP') || (h.includes('L') && h.includes('P')));
                     _wagenData = [];
                     for (let i = 1; i < lines.length; i++) {
                         const cols = lines[i].split('\t');
@@ -3684,7 +3684,7 @@
                             luemp: idxLup !== -1 ? (cols[idxLup] || '').trim() : ''
                         });
                     }
-                    // Bilder vorab prÃ¼fen fÃ¼r Sortierung
+                    // Bilder vorab prüfen für Sortierung
                     const uniqueGat = [...new Set(_wagenData.map(e => e.gattung))];
                     await Promise.all(uniqueGat.map(g => wagenImgExists(g)));
                     wagenRender();
@@ -3695,7 +3695,7 @@
                 }
             }
 
-            // PrÃ¼ft ob Token tok auf Gattung g zutrifft
+            // Prüft ob Token tok auf Gattung g zutrifft
             function wagenTokenMatches(tok, g) {
                 switch (tok) {
                     // einfaches case-sensitives Enthalten, aber mit Ausschluss der anderen Klassen
@@ -3709,22 +3709,22 @@
                     case 'WR': return g.includes('WR');
                     case 'WL': return g.includes('WL');
                     case 'i': return g.includes('i-');
-                    case 'Ã¼': return g.includes('Ã¼-');
+                    case 'ü': return g.includes('ü-');
                     case 'pr': return g.includes('pr');
-                    case 'wÃ¼': return g.includes('wÃ¼');
+                    case 'wü': return g.includes('wü');
                     case 'bay': return g.includes('bay');
-                    // 6: Ziffer 6 unmittelbar vor Ã¼ oder i
-                    case '6': return /6[Ã¼i]/.test(g);
-                    // 4: Ziffer 4 unmittelbar vor Ã¼ oder i
-                    case '4': return /4[Ã¼i]/.test(g);
-                    // 3: Ziffer 3 unmittelbar vor Ã¼ oder i
-                    case '3': return /3[Ã¼i]/.test(g);
-                    // 2: Ziffer 2 unmittelbar vor Ã¼ oder i
-                    case '2': return /2[Ã¼i]/.test(g);
-                    // Einh: weder Post noch pr/wÃ¼/bay
+                    // 6: Ziffer 6 unmittelbar vor ü oder i
+                    case '6': return /6[üi]/.test(g);
+                    // 4: Ziffer 4 unmittelbar vor ü oder i
+                    case '4': return /4[üi]/.test(g);
+                    // 3: Ziffer 3 unmittelbar vor ü oder i
+                    case '3': return /3[üi]/.test(g);
+                    // 2: Ziffer 2 unmittelbar vor ü oder i
+                    case '2': return /2[üi]/.test(g);
+                    // Einh: weder Post noch pr/wü/bay
                     case 'Einh': return !g.includes('Post') &&
                         !g.includes('pr') &&
-                        !g.includes('wÃ¼') &&
+                        !g.includes('wü') &&
                         !g.includes('bay');
                     default: return true;
                 }
@@ -3747,7 +3747,7 @@
                 // "Nicht verwendet"-Schnellfilter
                 if (_wagenFilterNotUsed && inG) return false;
 
-                // Gattungsbutton-Filter (alle UND-verknÃ¼pft, case-sensitiv)
+                // Gattungsbutton-Filter (alle UND-verknüpft, case-sensitiv)
                 for (const tok of _wagenGatFilter) {
                     if (!wagenTokenMatches(tok, g)) return false;
                 }
@@ -3857,8 +3857,8 @@
 
                     if (['WL', 'WR'].includes(tok)) removeTokens(['WL', 'WR']);
                     else if (['6', '2', '3', '4'].includes(tok)) removeTokens(['6', '2', '3', '4']);
-                    else if (['Ã¼', 'i'].includes(tok)) removeTokens(['Ã¼', 'i']);
-                    else if (['pr', 'wÃ¼', 'bay', 'Einh'].includes(tok)) removeTokens(['pr', 'wÃ¼', 'bay', 'Einh']);
+                    else if (['ü', 'i'].includes(tok)) removeTokens(['ü', 'i']);
+                    else if (['pr', 'wü', 'bay', 'Einh'].includes(tok)) removeTokens(['pr', 'wü', 'bay', 'Einh']);
                     else if (passenger.includes(tok)) removeTokens([...passenger, 'Pw', 'Post']);
                     else if (['Pw', 'Post'].includes(tok)) removeTokens(['Pw', 'Post', ...passenger]);
 
@@ -4043,7 +4043,7 @@
                 if (cb1) cb1.checked = eOn;
                 if (cb2) cb2.checked = eOn;
 
-                // Lokstapel: bevorzugte Lok auswÃ¤hlen
+                // Lokstapel: bevorzugte Lok auswählen
                 for (const g of _garnituren) {
                     for (const v of g.vehicles) {
                         if (v.type !== 'lok' || !v.entries || v.entries.length < 2) continue;
@@ -4269,7 +4269,7 @@
                 wagenRender();
             }
 
-            // â”€â”€ Garnituren speichern (File System Access API + IndexedDB-Fallback) â”€â”€â”€â”€â”€
+            // ── Garnituren speichern (File System Access API + IndexedDB-Fallback) ─────
 
             // Baut den CSV-Text aus dem aktuellen _garnituren-Array
             function buildGarniturCsv() {
@@ -4308,11 +4308,11 @@
                 URL.revokeObjectURL(url);
             }
 
-            // IndexedDB-Hilfsfunktionen fÃ¼r das FileHandle
+            // IndexedDB-Hilfsfunktionen für das FileHandle
             const _IDB_NAME = 'DRG39_FileHandles';
             const _IDB_STORE = 'handles';
             const _IDB_KEY = 'garnituren_csv';
-            let _idbDb = null;   // geÃ¶ffnete IDB-Instanz
+            let _idbDb = null;   // geöffnete IDB-Instanz
             let _fsHandle = null;   // aktuelles FileSystemFileHandle (oder null)
 
             function idbOpen() {
@@ -4355,7 +4355,7 @@
                 });
             }
 
-            // Schreibt den CSV-Inhalt Ã¼ber das FileHandle
+            // Schreibt den CSV-Inhalt über das FileHandle
             async function writeViaHandle(handle, csvText) {
                 const writable = await handle.createWritable();
                 await writable.write(new TextEncoder().encode(csvText));
@@ -4367,17 +4367,17 @@
                 const btn = document.getElementById('garnitur-save-btn');
                 if (!btn) return;
                 if (_fsHandle) {
-                    btn.textContent = '\uD83D\uDCBE';  // ðŸ’¾ Diskette = verknÃ¼pft
+                    btn.textContent = '\uD83D\uDCBE';  // 💾 Diskette = verknüpft
                     btn.title = 'Garnituren speichern in: ' + (_fsHandle.name || 'garnituren.csv') + ' (Klick zum Speichern, Rechtsklick zum Trennen)';
                 } else {
-                    btn.textContent = '\u2B07';  // â¬‡
-                    btn.title = 'Garnituren speichern â€“ beim ersten Klick Datei wÃ¤hlen';
+                    btn.textContent = '\u2B07';  // ⬇
+                    btn.title = 'Garnituren speichern – beim ersten Klick Datei wählen';
                 }
             }
 
             // Beim Seitenstart gespeichertes Handle laden
             (async () => {
-                if (!window.showSaveFilePicker) return; // API nicht verfÃ¼gbar
+                if (!window.showSaveFilePicker) return; // API nicht verfügbar
                 try {
                     const h = await idbLoadHandle();
                     if (h) {
@@ -4387,7 +4387,7 @@
                 } catch (e) { /* IDB-Fehler ignorieren */ }
             })();
 
-            // Rechtsklick auf den Speichern-Button â†’ Handle trennen
+            // Rechtsklick auf den Speichern-Button → Handle trennen
             document.addEventListener('DOMContentLoaded', () => {
                 document.addEventListener('mouseover', function (e) {
                     const el = e.target.closest('[data-custom-tooltip]');
@@ -4448,7 +4448,7 @@
                 // Bereits ein Handle gespeichert?
                 if (_fsHandle) {
                     try {
-                        // Schreiberlaubnis prÃ¼fen / erneuern (erfordert User-Geste = dieser Klick)
+                        // Schreiberlaubnis prüfen / erneuern (erfordert User-Geste = dieser Klick)
                         const perm = await _fsHandle.requestPermission({ mode: 'readwrite' });
                         if (perm === 'granted') {
                             await writeViaHandle(_fsHandle, csv);
@@ -4456,20 +4456,20 @@
                             if (btn) { btn.textContent = '\u2713'; setTimeout(() => updateSaveBtn(), 1200); }
                             return;
                         } else {
-                            // Erlaubnis verweigert â€“ Handle weg, neu wÃ¤hlen
+                            // Erlaubnis verweigert – Handle weg, neu wählen
                             _fsHandle = null;
                             await idbDeleteHandle().catch(() => { });
                             updateSaveBtn();
                         }
                     } catch (e) {
-                        // Handle ungÃ¼ltig (Datei gelÃ¶scht, etc.) â€“ neu wÃ¤hlen
+                        // Handle ungültig (Datei gelöscht, etc.) – neu wählen
                         _fsHandle = null;
                         await idbDeleteHandle().catch(() => { });
                         updateSaveBtn();
                     }
                 }
 
-                // Kein (gÃ¼ltiges) Handle: Dateiauswahl-Dialog Ã¶ffnen
+                // Kein (gültiges) Handle: Dateiauswahl-Dialog öffnen
                 try {
                     const handle = await window.showSaveFilePicker({
                         suggestedName: 'garnituren.csv',
@@ -4489,15 +4489,15 @@
                         console.warn('Speichern fehlgeschlagen, Fallback:', e);
                         garniturClassicDownload();
                     }
-                    // AbortError = Nutzer hat Dialog abgebrochen â€“ nichts tun
+                    // AbortError = Nutzer hat Dialog abgebrochen – nichts tun
                 }
             };
 
-            // RÃ¼ckwÃ¤rtskompatibilitÃ¤t: alter Name bleibt als Alias
+            // Rückwärtskompatibilität: alter Name bleibt als Alias
             window.downloadGarnituren = window.saveGarnituren;
 
             window.addGarnitur = function () {
-                window._garniturLoaded = true; // verhindert, dass loadGarnituren() den State Ã¼berschreibt
+                window._garniturLoaded = true; // verhindert, dass loadGarnituren() den State überschreibt
                 let num = 1;
                 while (_garnituren.some(g => g.id === 'Z' + String(num).padStart(2, '0'))) {
                     num++;
@@ -4509,7 +4509,7 @@
             };
 
             window.deleteGarnitur = function (gid) {
-                if (!confirm(`Garnitur ${gid} wirklich lÃ¶schen?`)) return;
+                if (!confirm(`Garnitur ${gid} wirklich löschen?`)) return;
                 _garnituren = _garnituren.filter(g => g.id !== gid);
                 renderGarnituren();
                 wagenRender();
@@ -4543,7 +4543,7 @@
                 const gTarget = _garnituren.find(g => g.id === targetGid);
                 if (!gTarget) return;
 
-                // Fahrzeug, das bereits in einer anderen Garnitur ist, nicht einfÃ¼gen
+                // Fahrzeug, das bereits in einer anderen Garnitur ist, nicht einfügen
                 if (!_dragSource.garniturId) {
                     const alreadyIn = _dragSource.type === 'lok' ? loksInGarnitur(_dragSource.entry)
                         : (_dragSource.type === 'g' ? gInGarnitur(_dragSource.entry) : wagenInGarnitur(_dragSource.entry));
@@ -4613,10 +4613,10 @@
                 if (window._gLoaded) gRender();
             }
 
-            // Drag-State fÃ¼r ganze Garnitur-Zeilen
+            // Drag-State für ganze Garnitur-Zeilen
             let _rowDragGid = null;
 
-            // â”€â”€ Garnitur-KontextmenÃ¼ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Garnitur-Kontextmenü ─────────────────────────────────────────
             let _gctxTargetGid = null; // GID der Garnitur, die per Rechtsklick angeklickt wurde
 
             function showGarniturCtxMenu(x, y, gid) {
@@ -4632,7 +4632,7 @@
                 _gctxTargetGid = null;
             }
 
-            // Neue leere Garnitur erzeugen und einfÃ¼gen
+            // Neue leere Garnitur erzeugen und einfügen
             function insertGarnitur(referenceGid, position) {
                 hideGarniturCtxMenu();
                 let num = 1;
@@ -4658,7 +4658,7 @@
                 if (_gctxTargetGid) insertGarnitur(_gctxTargetGid, 'after');
             });
 
-            // MenÃ¼ schlieÃŸen bei Klick auÃŸerhalb oder Rechtsklick auÃŸerhalb
+            // Menü schließen bei Klick außerhalb oder Rechtsklick außerhalb
             document.addEventListener('click', (e) => {
                 if (!e.target.closest('#garnitur-ctx-menu')) hideGarniturCtxMenu();
                 if (!e.target.closest('#lok-alt-menu') && !e.target.closest('.lok-alt-btn')) hideLokAltMenu();
@@ -4680,7 +4680,7 @@
             function showMagazinMenu(x, y, g, ctrl, magLabel) {
                 const menu = document.getElementById('magazin-menu');
                 if (!menu) return;
-                hideMagazinMenu(); // schlieÃŸe vorher falls offen
+                hideMagazinMenu(); // schließe vorher falls offen
                 menu.innerHTML = '';
 
                 const lenMm = (() => {
@@ -4703,10 +4703,10 @@
                     (_garnituren || []).filter(x => x.id !== g.id && x.magazine).map(x => x.magazine)
                 );
 
-                // â€” kein Magazin â€”
+                // — kein Magazin —
                 const noneItem = document.createElement('div');
                 noneItem.className = 'magazin-menu-item' + (!g.magazine ? ' active' : '');
-                noneItem.textContent = 'â€” kein Magazin â€”';
+                noneItem.textContent = '— kein Magazin —';
                 noneItem.onclick = () => {
                     g.magazine = undefined;
                     ctrl.style.background = '';
@@ -4729,7 +4729,7 @@
                     const isUsed = usedMags.has(m.id);
                     const item = document.createElement('div');
                     item.className = 'magazin-menu-item' + (g.magazine === m.id ? ' active' : '') + (isUsed ? ' used' : '');
-                    item.textContent = `${m.id}  â€“  ${Math.round(m.lenMm / 10)} cm${isUsed ? '  (belegt)' : ''}`;
+                    item.textContent = `${m.id}  –  ${Math.round(m.lenMm / 10)} cm${isUsed ? '  (belegt)' : ''}`;
                     item.onclick = () => {
                         if (isUsed) {
                             const oldG = _garnituren.find(x => x.id !== g.id && x.magazine === m.id);
@@ -4787,7 +4787,7 @@
                 menu.classList.add('visible');
             }
 
-            // â”€â”€ Zoom-State fÃ¼r Modellgarnituren â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Zoom-State für Modellgarnituren ──────────────────────────────
             let _mgZoom = 1.0;  // aktueller Zoom (1.0 = 100%)
             let _mgMinZoom = 0.1; // gecachter Mindest-Zoom (wird nach renderGarnituren aktualisiert)
 
@@ -4831,15 +4831,15 @@
             // Wird einmalig nach dem ersten Rendern registriert
             let _mgWheelListenerSet = false;
             let _mgKeyListenerSet = false;
-            let _mgHoveredRow = null;  // Zeigt auf die garnitur-row, Ã¼ber der die Maus schwebt
-            let _mgMouseX = 0;         // Maus-X relativ zum Container fÃ¼r Zoom-Zentrum
-            let _mgMouseY = 0;         // Maus-Y relativ zum Container fÃ¼r Zoom-Zentrum
+            let _mgHoveredRow = null;  // Zeigt auf die garnitur-row, über der die Maus schwebt
+            let _mgMouseX = 0;         // Maus-X relativ zum Container für Zoom-Zentrum
+            let _mgMouseY = 0;         // Maus-Y relativ zum Container für Zoom-Zentrum
 
-            // Gecachte natÃ¼rliche Dimensionen (werden nach renderGarnituren() gesetzt)
-            let _mgCachedNaturalH = 0;     // GesamthÃ¶he aller Rows
+            // Gecachte natürliche Dimensionen (werden nach renderGarnituren() gesetzt)
+            let _mgCachedNaturalH = 0;     // Gesamthöhe aller Rows
             let _mgCachedMaxRowW = 0;      // Breiteste Row (natural)
 
-            // Einmalig nach renderGarnituren() aufrufen â€“ misst ohne Transform/Inflation
+            // Einmalig nach renderGarnituren() aufrufen – misst ohne Transform/Inflation
             function _mgCacheNaturalDimensions() {
                 const wrap = document.getElementById('mg-zuege-zoom-wrap');
                 const container = document.getElementById('mg-content-zuege');
@@ -4963,12 +4963,12 @@
             }
 
             function _mgGetMinZoom() {
-                // Gibt nur den gecachten Wert zurÃ¼ck â€“ keine DOM-Manipulation!
+                // Gibt nur den gecachten Wert zurück – keine DOM-Manipulation!
                 // Cache wird in _mgCacheNaturalDimensions() nach renderGarnituren() gesetzt.
                 return _mgMinZoom;
             }
 
-            // Auf 100% zurÃ¼ckspringen und Zug (garnitur-row) vertikal zentrieren
+            // Auf 100% zurückspringen und Zug (garnitur-row) vertikal zentrieren
             function _mgZoomToRow(rowEl) {
                 _mgZoom = 1.0;
                 const wrap = document.getElementById('mg-zuege-zoom-wrap');
@@ -5014,7 +5014,7 @@
 
             function renderGarnituren() {
                 const container = document.getElementById('mg-content-zuege');
-                // Scrollpositionen aus dem Pre-Drag-Snapshot Ã¼bernehmen (falls Drag lÃ¤uft),
+                // Scrollpositionen aus dem Pre-Drag-Snapshot übernehmen (falls Drag läuft),
                 // sonst aus dem aktuellen DOM-Zustand lesen.
                 const savedContainerScrollTop = (window._mgPreDragScrollTop !== undefined)
                     ? window._mgPreDragScrollTop
@@ -5031,7 +5031,7 @@
                 window._mgPreDragTrackScrolls = undefined;
                 container.innerHTML = '';
 
-                // â”€â”€ Filter â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                // ── Filter ────────────────────────────────────────────────────
                 const rawFilter = (window._garniturFilterText || '').trim();
                 const vehFilter = (window._garniturVehicleFilter || '').trim().toLowerCase();
                 let filteredGarnituren = _garnituren;
@@ -5069,7 +5069,7 @@
                     );
                 }
 
-                // ID / Name / LÃ¤ngenfilter
+                // ID / Name / Längenfilter
                 if (rawFilter) {
                     const lenMatch = rawFilter.match(/^([><])(\d+(?:[.,]\d+)?)$/);
                     if (lenMatch) {
@@ -5115,7 +5115,7 @@
                     }
                 }
 
-                // â”€â”€ Zoom-Wrapper anlegen â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                // ── Zoom-Wrapper anlegen ──────────────────────────────────────
                 // Der Wrapper nimmt den Transform an; container bleibt scrollbar
                 container.style.padding = '0';
                 container.style.display = 'block';
@@ -5136,7 +5136,7 @@
                 container.appendChild(sizer);
                 _mgEnsureWheelListener();
                 _mgEnsureKeyListener();
-                // Zoom wird NACH dem BefÃ¼llen der Rows und dem Laden der Bilder angewendet
+                // Zoom wird NACH dem Befüllen der Rows und dem Laden der Bilder angewendet
 
                 for (const g of filteredGarnituren) {
                     const row = document.createElement('div');
@@ -5145,18 +5145,18 @@
                     row.addEventListener('mouseleave', () => { if (_mgHoveredRow === row) _mgHoveredRow = null; });
                     row.dataset.gid = g.id;
 
-                    // Klick auf die Zeile â†’ auf 100% zurÃ¼ckzoomen + zentrieren (nur im Zoom-out-Modus)
+                    // Klick auf die Zeile → auf 100% zurückzoomen + zentrieren (nur im Zoom-out-Modus)
                     row.addEventListener('click', function (e) {
                         if (_mgZoom >= 1.0) return;  // nur im Zoom-out-Modus aktiv
-                        // Buttons und direkt interaktive Elemente ausschlieÃŸen
+                        // Buttons und direkt interaktive Elemente ausschließen
                         if (e.target.closest('button, input, [contenteditable], .lok-alt-btn')) return;
                         _mgZoomToRow(row);
                     });
 
-                    // â”€â”€ Drag & Drop der ganzen Garnitur-Zeile â”€â”€
+                    // ── Drag & Drop der ganzen Garnitur-Zeile ──
                     row.draggable = true;
                     row.addEventListener('dragstart', (e) => {
-                        // Nur auslÃ¶sen, wenn man auf dem ctrl-Bereich zieht
+                        // Nur auslösen, wenn man auf dem ctrl-Bereich zieht
                         if (!e.target.closest('.garnitur-control')) {
                             e.preventDefault();
                             return;
@@ -5206,7 +5206,7 @@
                     ctrl.className = 'garnitur-control';
                     if (g.magazine) ctrl.style.background = '#e6ffe6';
 
-                    // Rechtsklick-MenÃ¼ auf dem Kontrollbereich
+                    // Rechtsklick-Menü auf dem Kontrollbereich
                     ctrl.addEventListener('contextmenu', (e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -5228,8 +5228,8 @@
                     nameDiv.ondragstart = (e) => e.stopPropagation();
                     ctrl.appendChild(nameDiv);
 
-                    // ID, LÃ¤nge, Magazin-Dropdown, Richtung, LÃ¶schen
-                    // ID-Bereich: ZuglÃ¤nge + Magazin-Label
+                    // ID, Länge, Magazin-Dropdown, Richtung, Löschen
+                    // ID-Bereich: Zuglänge + Magazin-Label
                     const idDiv = document.createElement('div');
                     idDiv.className = 'garnitur-id';
 
@@ -5269,7 +5269,7 @@
                     const magBtn = document.createElement('button');
                     magBtn.className = 'garnitur-dir-btn';
                     magBtn.title = 'Magazin zuordnen';
-                    magBtn.textContent = 'ðŸ“¦';
+                    magBtn.textContent = '📦';
                     magBtn.style.fontSize = '11px';
                     magBtn.onclick = (ev) => {
                         ev.stopPropagation();
@@ -5280,14 +5280,14 @@
                     const dirBtn = document.createElement('button');
                     dirBtn.className = 'garnitur-dir-btn';
                     dirBtn.title = 'Garnitur spiegeln (Reihenfolge + Bilder umkehren)';
-                    dirBtn.textContent = g.direction === 'left' ? 'â—„' : 'â–º';
+                    dirBtn.textContent = g.direction === 'left' ? '◄' : '►';
                     dirBtn.onclick = () => toggleGarniturDir(g.id);
                     btnRow.appendChild(dirBtn);
 
                     const delBtn = document.createElement('button');
                     delBtn.className = 'garnitur-del-btn';
-                    delBtn.title = 'Garnitur lÃ¶schen';
-                    delBtn.textContent = 'ðŸ—‘';
+                    delBtn.title = 'Garnitur löschen';
+                    delBtn.textContent = '🗑';
                     delBtn.onclick = () => deleteGarnitur(g.id);
                     btnRow.appendChild(delBtn);
 
@@ -5424,7 +5424,7 @@
                             const icon = document.createElement('div');
                             icon.className = 'lok-alt-btn';
                             icon.innerHTML = 'Alternativlok &#9660;';
-                            icon.title = 'Alternative Lok wÃ¤hlen';
+                            icon.title = 'Alternative Lok wählen';
                             icon.onclick = (ev) => {
                                 ev.stopPropagation();
                                 showLokAltMenu(ev.clientX, ev.clientY, v, g.id);
@@ -5470,8 +5470,8 @@
                     if (document.getElementById('mg-zuege-zoom-wrap') !== wrap) return;
                     _mgCacheNaturalDimensions();
                     _mgApplyZoom();
-                    // Scroll-Positionen wiederherstellen und fÃ¼r mehrere Frames sperren,
-                    // damit nachgelagerte Browser-Events (z.B. Klick nach Drag) sie nicht Ã¼berschreiben
+                    // Scroll-Positionen wiederherstellen und für mehrere Frames sperren,
+                    // damit nachgelagerte Browser-Events (z.B. Klick nach Drag) sie nicht überschreiben
                     const _lockTop = savedContainerScrollTop;
                     const _lockTracks = Object.assign({}, window._mgTrackScrollStates || {});
                     let _lockFrames = 12; // ~200ms @ 60fps
@@ -5491,12 +5491,12 @@
             const _rmZuege = document.getElementById('mg-col-zuege');
             const _rmResizer = document.getElementById('mg-resizer');
 
-            // Globale Drag/Drop-Listener um zu verhindern, dass der Browser Bilder (Wagen) Ã¶ffnet 
-            // und dabei die Seite verlÃ¤sst (wodurch der ungespeicherte State verloren geht).
+            // Globale Drag/Drop-Listener um zu verhindern, dass der Browser Bilder (Wagen) öffnet 
+            // und dabei die Seite verlässt (wodurch der ungespeicherte State verloren geht).
             window.addEventListener('dragover', function (e) { e.preventDefault(); });
             window.addEventListener('drop', function (e) { e.preventDefault(); });
 
-            // Handler um Fahrzeuge aus einer Zuggarnitur zu lÃ¶schen, wenn sie in den linken Bereich gezogen werden
+            // Handler um Fahrzeuge aus einer Zuggarnitur zu löschen, wenn sie in den linken Bereich gezogen werden
             _rmFahrzeuge.addEventListener('dragover', (e) => { e.preventDefault(); });
             _rmFahrzeuge.addEventListener('drop', (e) => {
                 e.preventDefault();
@@ -5674,7 +5674,7 @@
                 });
             }
 
-            // Map panel is active on load â€“ init after layout settles.
+            // Map panel is active on load – init after layout settles.
             setTimeout(initMap, 300);
 
 
@@ -5735,7 +5735,7 @@
             // --- Wageninformation immer anzeigen ---
             document.body.classList.add('show-info');
 
-            // --- view-mode: beim Ã„ndern sofort in localStorage speichern ---
+            // --- view-mode: beim Ändern sofort in localStorage speichern ---
             (function initViewMode() {
                 const saved = localStorage.getItem('drg39_view_mode') || 'schematic';
                 const radio = document.querySelector(`input[name="view-mode"][value="${saved}"]`);
@@ -5748,7 +5748,7 @@
                 });
             });
 
-            // --- Pin-System fÃ¼r Haupt-Tabs ---
+            // --- Pin-System für Haupt-Tabs ---
             const PIN_KEY = 'drg39_pinned_tab';
             const PINNABLE_TABS = ['stellwerk', 'bereiche', 'kbs', 'netz', 'modellgarnituren', 'rollmaterial'];
 
@@ -5775,8 +5775,8 @@
             applyPinState();
 
             // --- Sub-Tab-Pin-System ---
-            // localStorage-SchlÃ¼ssel: 'drg39_subtab_pin_<gruppe>'
-            // Sitzungs-Tracking: welche Haupt-Tabs wurden in dieser Sitzung schon geÃ¶ffnet
+            // localStorage-Schlüssel: 'drg39_subtab_pin_<gruppe>'
+            // Sitzungs-Tracking: welche Haupt-Tabs wurden in dieser Sitzung schon geöffnet
 
 
             const SUB_PIN_GROUPS = {
@@ -5807,10 +5807,10 @@
                 applySubPinState(group);
             };
 
-            // Gepinnten Sub-Tab beim ersten Ã–ffnen des zugehÃ¶rigen Haupt-Tabs anwenden
+            // Gepinnten Sub-Tab beim ersten Öffnen des zugehörigen Haupt-Tabs anwenden
             // Die Apply-Logik ist nun direkt in switchMainTab integriert
 
-            // Sub-Pin-ZustÃ¤nde sofort visuell anzeigen
+            // Sub-Pin-Zustände sofort visuell anzeigen
             Object.keys(SUB_PIN_GROUPS).forEach(g => applySubPinState(g));
 
 
@@ -5883,14 +5883,14 @@
                         lokImg.onerror = function () { this.onerror = null; this.src = './data/img/schematisch/lok.png'; };
                     }
                     if (!isTopTrack) {
-                        // Wenn der Zug nach rechts fÃ¤hrt, muss nur die Lok gespiegelt werden
+                        // Wenn der Zug nach rechts fährt, muss nur die Lok gespiegelt werden
                         lokImg.style.transform = 'scaleX(-1)';
                     }
                     lokDiv.appendChild(lokImg);
                     container.appendChild(lokDiv);
                 }
 
-                // Wagen anfÃ¼gen (1, 2, 3...)
+                // Wagen anfügen (1, 2, 3...)
                 zpList.forEach((wagen) => {
                     const vehicleDiv = document.createElement('div');
                     vehicleDiv.className = 'vehicle';
@@ -5913,9 +5913,9 @@
                         if (fullName.startsWith('WR') || fullName.startsWith('WL')) {
                             fullName = fullName.replace('4', '');
                         }
-                        // Step 2: stripped name: remove suffix from "ue", "Ã¼", "?", "-" or lowercase letter after digit
-                        let baseName = fullName.split(/ue|Ã¼|\?|-|(?<=[0-9])[a-z]/i)[0] || 'Unbekannt';
-                        // Try full name first (e.g. WR4Ã¼.png), then stripped (e.g. WR4.png), then Unbekannt
+                        // Step 2: stripped name: remove suffix from "ue", "ü", "?", "-" or lowercase letter after digit
+                        let baseName = fullName.split(/ue|ü|\?|-|(?<=[0-9])[a-z]/i)[0] || 'Unbekannt';
+                        // Try full name first (e.g. WR4ü.png), then stripped (e.g. WR4.png), then Unbekannt
                         img.src = `./data/img/schematisch/${fullName}.png`;
                         img.onerror = function () {
                             this.onerror = null;
@@ -5941,7 +5941,7 @@
                         const von = wagen.vonBf || '?';
                         const nach = wagen.nachBf || '?';
                         labelText += `
-${von} â€“ ${nach}`;
+${von} – ${nach}`;
                     }
 
                     label.textContent = labelText;
@@ -6177,8 +6177,8 @@ ${von} â€“ ${nach}`;
                     window._fahrplanMap = fahrplanMap;
                     window._zpaMap = zpaMap;
 
-                    const nachAhbZuege = [];   // ZÃ¼ge mit Ziel Berlin Anhalter Bf (kommen von Halle)
-                    const nachHalleZuege = []; // ZÃ¼ge ab Berlin Anhalter Bf (fahren nach Halle/SÃ¼den)
+                    const nachAhbZuege = [];   // Züge mit Ziel Berlin Anhalter Bf (kommen von Halle)
+                    const nachHalleZuege = []; // Züge ab Berlin Anhalter Bf (fahren nach Halle/Süden)
 
                     for (const zugNr in fahrplanMap) {
                         const rows = fahrplanMap[zugNr];
@@ -6259,7 +6259,7 @@ ${von} â€“ ${nach}`;
                                 const abf = curStationRow.abfahrt;
                                 if (!isDurchfahrt && ank && abf) {
                                     // Haltender Zug: Ankunft - Abfahrt als Paar anzeigen
-                                    displayTime = `${ank}\u00a0â€“\u00a0${abf}`;
+                                    displayTime = `${ank}\u00a0–\u00a0${abf}`;
                                 } else {
                                     const timeStrForCalc = (station === 'Berlin Anhalter Bf' && area === 1) ? (abf || ank) : (ank || abf);
                                     if (timeStrForCalc) displayTime = timeStrForCalc;
@@ -6270,7 +6270,7 @@ ${von} â€“ ${nach}`;
 
                             let photoBtn = '';
                             if (window._photoFilterActive && window._trainPhotos && window._trainPhotos[z.rawZugNr]) {
-                                photoBtn = `<button class="gat-btn" style="display: block; margin-bottom: 3px; padding: 0 4px; font-size: 10px;" title="Vorbildfotos anzeigen" onclick="event.stopPropagation(); window.showPhotoPopup('${z.rawZugNr}')">ðŸ“·</button>`;
+                                photoBtn = `<button class="gat-btn" style="display: block; margin-bottom: 3px; padding: 0 4px; font-size: 10px;" title="Vorbildfotos anzeigen" onclick="event.stopPropagation(); window.showPhotoPopup('${z.rawZugNr}')">📷</button>`;
                             }
 
                             html += `<tr class="${colorClass}" data-zugnr="${z.rawZugNr}" onclick="window.selectTrain('${z.rawZugNr}', ${area}, this)" oncontextmenu="window.showCtxMenu(event, '${z.rawZugNr}', ${area})">
@@ -6305,14 +6305,14 @@ ${von} â€“ ${nach}`;
                             const lastRow = rows[rows.length - 1];
 
                             if (area === 1) {
-                                // nach Halle: Zug fÃ¤hrt von Ahb weg
+                                // nach Halle: Zug fährt von Ahb weg
                                 document.getElementById('info-col2').textContent = `${zugName} nach ${lastRow.bahnhof}`;
                             } else if (area === 5) {
                                 // nach Ahb: Zug kommt von Halle
                                 document.getElementById('info-col4').textContent = `${zugName} von ${firstRow.bahnhof}`;
                             }
 
-                            // --- Zeichne ausgewÃ¤hlten Zuglauf auf der Karte ---
+                            // --- Zeichne ausgewählten Zuglauf auf der Karte ---
                             if (window._orm_map) {
                                 const map = window._orm_map;
                                 // Vorheriges Layer entfernen
@@ -6322,7 +6322,7 @@ ${von} â€“ ${nach}`;
                                 const layerGroup = L.layerGroup();
                                 window._trainRouteLayer = layerGroup;
 
-                                // VollstÃ¤ndigen Weg inklusive Zwischenstationen Ã¼ber KBS berechnen
+                                // Vollständigen Weg inklusive Zwischenstationen über KBS berechnen
                                 const fullPathStations = [];
                                 for (let i = 0; i < rows.length; i++) {
                                     const curRow = rows[i];
@@ -6368,7 +6368,7 @@ ${von} â€“ ${nach}`;
                                     }
                                 }
 
-                                // Geo-Koordinaten auflÃ¶sen
+                                // Geo-Koordinaten auflösen
                                 const latLngs = [];
                                 fullPathStations.forEach(s => {
                                     const geo = window._geoMap ? window._geoMap[s.name] : null;
@@ -6529,7 +6529,7 @@ ${von} â€“ ${nach}`;
                                         if (fullName.startsWith('WR') || fullName.startsWith('WL')) {
                                             fullName = fullName.replace('4', '');
                                         }
-                                        let baseName = fullName.split(/ue|Ã¼|\?|-|(?<=[0-9])[a-z]/i)[0] || 'Unbekannt';
+                                        let baseName = fullName.split(/ue|ü|\?|-|(?<=[0-9])[a-z]/i)[0] || 'Unbekannt';
                                         src = `./data/img/schematisch/${fullName}.png`;
                                         fallback = `./data/img/schematisch/${baseName}.png`;
                                         imgHtml = `<br><img src="${src}" onerror="this.onerror=null; this.src='${fallback}'; this.onerror=function(){this.onerror=null; this.src='./data/img/schematisch/Unbekannt.png'; this.title='Erwartet: ${fullName}.png oder ${baseName}.png';};" style="height:20px; vertical-align:middle; margin-top:3px;">`;
@@ -6720,7 +6720,7 @@ ${von} â€“ ${nach}`;
                     }
                 }
 
-                // â”€â”€ Shunting helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                // ── Shunting helpers ─────────────────────────────────────────────────
                 _hideShuntElements() {
                     if (this.rangierlokEl) this.rangierlokEl.style.display = 'none';
                     if (this.zugLokEl) this.zugLokEl.style.display = 'none';
@@ -6812,7 +6812,7 @@ ${von} â€“ ${nach}`;
                             if (fullName.startsWith('WR') || fullName.startsWith('WL')) {
                                 fullName = fullName.replace('4', '');
                             }
-                            let base = fullName.split(/ue|Ã¼|\?|-|(?<=[0-9])[a-z]/i)[0] || 'Unbekannt';
+                            let base = fullName.split(/ue|ü|\?|-|(?<=[0-9])[a-z]/i)[0] || 'Unbekannt';
                             img.src = `./data/img/schematisch/${fullName}.png`;
                             img.onerror = function () { this.onerror = null; this.src = `./data/img/schematisch/${base}.png`; this.onerror = function () { this.onerror = null; this.src = './data/img/schematisch/Unbekannt.png'; this.title = `Erwartet: ${fullName}.png oder ${base}.png`; }; };
                         }
@@ -6823,7 +6823,7 @@ ${von} â€“ ${nach}`;
                     el.getBoundingClientRect();
                 }
 
-                // â”€â”€ Shunting state machine â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                // ── Shunting state machine ────────────────────────────────────────────
                 // Called every frame when station === 'Berlin Anhalter Bf'.
                 // Returns true if shunting is controlling the train position (TrainAnimator should skip its own positioning).
                 shuntUpdate(dt, diffSec, z, signalX, screenW) {
@@ -6850,7 +6850,7 @@ ${von} â€“ ${nach}`;
                         return cur + sp * ts;
                     };
 
-                    // â”€â”€ DEPARTING train (top track) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                    // ── DEPARTING train (top track) ─────────────────────────────────
                     if (this.isTopTrack) {
                         switch (this.shuntPhase) {
                             case 'IDLE':
@@ -6961,7 +6961,7 @@ ${von} â€“ ${nach}`;
                         }
                     }
 
-                    // â”€â”€ ARRIVING train (bottom track) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                    // ── ARRIVING train (bottom track) ───────────────────────────────
                     if (!this.isTopTrack) {
                         switch (this.shuntPhase) {
                             case 'IDLE':
@@ -7114,7 +7114,7 @@ ${von} â€“ ${nach}`;
                         const ank = curStationRow.ankunft;
                         const abf = curStationRow.abfahrt;
                         if (!isDurchfahrt && ank && abf) {
-                            displayTime = `${ank}\u00a0â€“\u00a0${abf}`;
+                            displayTime = `${ank}\u00a0–\u00a0${abf}`;
                         } else {
                             displayTime = timeStrArr;
                         }
@@ -7139,7 +7139,7 @@ ${von} â€“ ${nach}`;
                         if (curIdx < 0) curIdx = rows.findIndex(r => r.bahnhof === ahbName);
 
                         if (this.area === 1) {
-                            if (curIdx >= 0 && curIdx + 1 < rows.length) stopLabel = ` (nÃ¤chster Halt: ${rows[curIdx + 1].bahnhof})`;
+                            if (curIdx >= 0 && curIdx + 1 < rows.length) stopLabel = ` (nächster Halt: ${rows[curIdx + 1].bahnhof})`;
                         } else {
                             if (curIdx > 0) stopLabel = ` (vorheriger Halt: ${rows[curIdx - 1].bahnhof})`;
                         }
@@ -7215,7 +7215,7 @@ ${von} â€“ ${nach}`;
                                 this.frontX = signalX;
                                 this.trainEl.style.opacity = '1';
                                 this.trainEl.style.transition = '';
-                                // Don't render train here â€“ shuntUpdate DEPART_IN will build it
+                                // Don't render train here – shuntUpdate DEPART_IN will build it
                             } else if (isKopfbahnhofArrive) {
                                 // Normal arrival: spawn from far side, shuntUpdate handles post-arrival
                                 this.frontX = this.isTopTrack ? screenW + 100 : -100;
@@ -7273,7 +7273,7 @@ ${von} â€“ ${nach}`;
 
                     this.width = this.trainEl.getBoundingClientRect().width || 100;
 
-                    // â”€â”€ Shunting takes full control at Berlin Anhalter Bf â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                    // ── Shunting takes full control at Berlin Anhalter Bf ──────────
                     if (station === 'Berlin Anhalter Bf' && (isKopfbahnhofDepart || isKopfbahnhofArrive)) {
                         let diffSecForShunt = isKopfbahnhofDepart ? diffDepSec : diffArrSec;
                         const shuntHandled = this.shuntUpdate(dt, diffSecForShunt, z, signalX, screenW);
@@ -7373,7 +7373,7 @@ ${von} â€“ ${nach}`;
             window.animTop = animTop;
             window.animBottom = animBottom;
 
-            // Setzt beide Animatoren zurÃ¼ck, damit nach einem Zeitsprung die Position neu berechnet wird
+            // Setzt beide Animatoren zurück, damit nach einem Zeitsprung die Position neu berechnet wird
             window._resetAnimators = function () {
                 [animTop, animBottom].forEach(a => {
                     a.currentZugNr = null;
@@ -7383,7 +7383,7 @@ ${von} â€“ ${nach}`;
                 });
             };
 
-            // Click on route-label â†’ select that train in the table and show Laufweg in col2/col4
+            // Click on route-label → select that train in the table and show Laufweg in col2/col4
             function selectTrainFromGleis(anim, area) {
                 const zugNr = anim.currentZugNr;
                 if (!zugNr) return;
@@ -7420,7 +7420,7 @@ ${von} â€“ ${nach}`;
                     const laufwegTable = document.querySelector(`#col${areaKey} .content-laufweg table tbody`);
                     if (!laufwegTable) continue;
 
-                    // 1. Timeline aufbauen und Mitternachts-SprÃ¼nge glÃ¤tten
+                    // 1. Timeline aufbauen und Mitternachts-Sprünge glätten
                     const timeline = [];
                     let journeyStart = null;
                     let lastMin = 0;
@@ -7443,7 +7443,7 @@ ${von} â€“ ${nach}`;
 
                     if (timeline.length === 0) continue;
 
-                    // 2. nowMin an den Zug anpassen (falls wir kurz vor Mitternacht sind, aber der Zug morgen fÃ¤hrt)
+                    // 2. nowMin an den Zug anpassen (falls wir kurz vor Mitternacht sind, aber der Zug morgen fährt)
                     let adjNowMin = nowMin;
                     if (journeyStart !== null) {
                         if (adjNowMin < journeyStart && (journeyStart - adjNowMin) > 720) {
@@ -7473,13 +7473,13 @@ ${von} â€“ ${nach}`;
                                 break;
                             }
 
-                            // Ist er zwischen diesem und dem nÃ¤chsten Bahnhof?
+                            // Ist er zwischen diesem und dem nächsten Bahnhof?
                             if (i < timeline.length - 1) {
                                 const nextT = timeline[i + 1];
                                 const nextArr = nextT.ank !== null ? nextT.ank : nextT.abf;
-                                // Zwischen Abfahrt hier und Ankunft beim nÃ¤chsten
+                                // Zwischen Abfahrt hier und Ankunft beim nächsten
                                 if (adjNowMin > dep && adjNowMin < nextArr) {
-                                    posRow = i + 1; // Pfeil beim NÃ„CHSTEN Bahnhof
+                                    posRow = i + 1; // Pfeil beim NÄCHSTEN Bahnhof
                                     state = 'between';
                                     break;
                                 }
@@ -7495,9 +7495,9 @@ ${von} â€“ ${nach}`;
                             const bahnhofTd = trs[posRow].lastElementChild;
                             if (bahnhofTd) {
                                 const dot = document.createElement('span');
-                                dot.className = 'zug-pos-dot'; // wird als Basisklasse fÃ¼r die LÃ¶sch-Logik benutzt
+                                dot.className = 'zug-pos-dot'; // wird als Basisklasse für die Lösch-Logik benutzt
                                 if (state === 'between') {
-                                    // Dreieck weisend auf den nÃ¤chsten Bahnhof
+                                    // Dreieck weisend auf den nächsten Bahnhof
                                     dot.style.display = 'inline-block';
                                     dot.style.width = '0';
                                     dot.style.height = '0';
@@ -7546,7 +7546,7 @@ ${von} â€“ ${nach}`;
             function trainMatches(z) {
                 if (activeGattungen.size > 0) {
                     const g = z.gattung;
-                    // FDt button is grouped with FD. ZÃ¼ge 53, 54, 57, 58 match also with FD.
+                    // FDt button is grouped with FD. Züge 53, 54, 57, 58 match also with FD.
                     const isSpecialFD = ['53', '54', '57', '58'].includes(z.rawZugNr);
                     const matchFD = (g === 'FD' || g === 'FDt' || isSpecialFD) && activeGattungen.has('FD');
                     const matchOther = activeGattungen.has(g);
@@ -7599,19 +7599,19 @@ ${von} â€“ ${nach}`;
 
                     let html = '';
                     if (!isRight) {
-                        html += `<button class="filter-reset" onclick="resetAllFilters()" title="Filter zurÃ¼cksetzen">&#10006;</button>`;
-                        html += `<button class="gat-btn photo-btn" onclick="togglePhotoFilter()" title="Nur ZÃ¼ge mit Fotos anzeigen">ðŸ“·</button>`;
+                        html += `<button class="filter-reset" onclick="resetAllFilters()" title="Filter zurücksetzen">&#10006;</button>`;
+                        html += `<button class="gat-btn photo-btn" onclick="togglePhotoFilter()" title="Nur Züge mit Fotos anzeigen">📷</button>`;
                         gattungen.forEach(g => {
                             html += `<button class="gat-btn ${g.cls}" data-gattung="${g.key}" onclick="toggleGattung('${g.key}')">${g.label}</button>`;
                         });
-                        html += `<input type="text" class="station-filter-input" placeholder="Bahnhofâ€¦" oninput="setStationFilter(this.value)" id="sf-${n}"/>`;
+                        html += `<input type="text" class="station-filter-input" placeholder="Bahnhof…" oninput="setStationFilter(this.value)" id="sf-${n}"/>`;
                     } else {
-                        html += `<input type="text" class="station-filter-input" placeholder="Bahnhofâ€¦" oninput="setStationFilter(this.value)" id="sf-${n}"/>`;
+                        html += `<input type="text" class="station-filter-input" placeholder="Bahnhof…" oninput="setStationFilter(this.value)" id="sf-${n}"/>`;
                         gattungen.forEach(g => {
                             html += `<button class="gat-btn ${g.cls}" data-gattung="${g.key}" onclick="toggleGattung('${g.key}')">${g.label}</button>`;
                         });
-                        html += `<button class="gat-btn photo-btn" onclick="togglePhotoFilter()" title="Nur ZÃ¼ge mit Fotos anzeigen">ðŸ“·</button>`;
-                        html += `<button class="filter-reset" onclick="resetAllFilters()" title="Filter zurÃ¼cksetzen">&#10006;</button>`;
+                        html += `<button class="gat-btn photo-btn" onclick="togglePhotoFilter()" title="Nur Züge mit Fotos anzeigen">📷</button>`;
+                        html += `<button class="filter-reset" onclick="resetAllFilters()" title="Filter zurücksetzen">&#10006;</button>`;
                     }
                     row.innerHTML = html;
                 });
@@ -7642,7 +7642,7 @@ ${von} â€“ ${nach}`;
 
             // Remove old direction filter code (replaced by gattung/text filter above)
 
-            // --- KontextmenÃ¼ ---
+            // --- Kontextmenü ---
             // ctxZugNr/ctxArea als Modulvariablen; getElementById lazy (div ist bereits im DOM vor diesem Script)
             let _ctxZugNr = null;
 
@@ -7660,7 +7660,7 @@ ${von} â€“ ${nach}`;
                 menu.classList.add('visible');
             };
 
-            // MenÃ¼ schlieÃŸen bei Klick irgendwo auÃŸerhalb oder Escape
+            // Menü schließen bei Klick irgendwo außerhalb oder Escape
             document.addEventListener('click', (e) => {
                 const menu = document.getElementById('ctx-menu');
                 if (!menu.contains(e.target)) menu.classList.remove('visible');
@@ -7708,7 +7708,7 @@ ${von} â€“ ${nach}`;
                 const station = sel ? sel.value : 'Berlin-Lichterfelde Ost';
                 const rows = (window._fahrplanMap || {})[_ctxZugNr] || [];
 
-                // Aktuell gewÃ¤hlter Bahnhof, Fallback auf Anhalter Bf
+                // Aktuell gewählter Bahnhof, Fallback auf Anhalter Bf
                 let stRow = rows.find(r => r.bahnhof === station);
                 if (!stRow) stRow = rows.find(r => r.bahnhof === 'Berlin Anhalter Bf');
                 if (!stRow) return;
@@ -7728,7 +7728,7 @@ ${von} â€“ ${nach}`;
                 if (abf !== null && abf !== ank) events.push(abf);
                 if (events.length === 0) return;
 
-                // NÃ¤chstes Event relativ zur aktuellen Simulationszeit finden
+                // Nächstes Event relativ zur aktuellen Simulationszeit finden
                 const nowSec = clockH * 3600 + clockM * 60 + clockS;
                 let targetSec = null;
                 for (const ev of events.slice().sort((a, b) => a - b)) {
@@ -7737,15 +7737,15 @@ ${von} â€“ ${nach}`;
                     if (diff > 12 * 3600) diff -= 24 * 3600;
                     if (diff >= 0) { targetSec = ev; break; }
                 }
-                // Wenn alle Events in der Vergangenheit, nimm das frÃ¼heste
+                // Wenn alle Events in der Vergangenheit, nimm das früheste
                 if (targetSec === null) targetSec = events.slice().sort((a, b) => a - b)[0];
 
-                // Auf exakte Zeit springen und Animatoren zurÃ¼cksetzen
+                // Auf exakte Zeit springen und Animatoren zurücksetzen
                 clockH = Math.floor(targetSec / 3600) % 24;
                 clockM = Math.floor((targetSec % 3600) / 60);
                 clockS = targetSec % 60;
 
-                window._forceZugNr = _ctxZugNr; // Erzwinge diesen Zug fÃ¼r die Animation
+                window._forceZugNr = _ctxZugNr; // Erzwinge diesen Zug für die Animation
 
                 if (typeof window._resetAnimators === 'function') window._resetAnimators();
                 updateClockDisplay();
@@ -7766,8 +7766,8 @@ ${von} â€“ ${nach}`;
                 const gattung = window._zuegeMap[zugNr] || '';
                 const zugName = `${gattung} ${zugNr}`.trim();
                 const searchStrings = `${gattung} ${zugNr}/${gattung}${zugNr}`;
-                const tooltipStr = `Es wird nach ${searchStrings} gesucht. Da Zugnummern mehrfach vergeben waren, kÃ¶nnen auch Bilder von anderen ZÃ¼gen angezeigt werden, die nicht auf der Anhalter/Dresdner Bahn verkehrten.`;
-                title.innerHTML = `Vorbildfotos fÃ¼r ${zugName} <span style="font-size:16px; font-weight:normal; color:#aaa;">(Verlinkt auf: eisenbahnstiftung.de)</span> <span title="${tooltipStr}" style="cursor:help; font-size:14px; display:inline-block; border-radius:50%; border:1px solid #aaa; width:18px; height:18px; text-align:center; line-height:16px; color:#aaa; margin-left:5px;">i</span>`;
+                const tooltipStr = `Es wird nach ${searchStrings} gesucht. Da Zugnummern mehrfach vergeben waren, können auch Bilder von anderen Zügen angezeigt werden, die nicht auf der Anhalter/Dresdner Bahn verkehrten.`;
+                title.innerHTML = `Vorbildfotos für ${zugName} <span style="font-size:16px; font-weight:normal; color:#aaa;">(Verlinkt auf: eisenbahnstiftung.de)</span> <span title="${tooltipStr}" style="cursor:help; font-size:14px; display:inline-block; border-radius:50%; border:1px solid #aaa; width:18px; height:18px; text-align:center; line-height:16px; color:#aaa; margin-left:5px;">i</span>`;
                 grid.innerHTML = '';
                 detailView.style.display = 'none';
 
@@ -7797,7 +7797,7 @@ ${von} â€“ ${nach}`;
                 };
 
                 if (photos.length === 1) {
-                    // Nur 1 Foto -> Thumbnails Ã¼berspringen
+                    // Nur 1 Foto -> Thumbnails überspringen
                     detailImg.src = photos[0].detail_url;
                     detailCaption.innerHTML = highlightCaption(photos[0].caption);
                     detailView.style.display = 'block';
@@ -7914,10 +7914,10 @@ ${von} â€“ ${nach}`;
                 }
                 const tableId = tab === 'loks' ? 'inv-loks-table' : 'inv-wagen-table';
                 document.querySelectorAll(`#${tableId} thead th span.sort-arrow`).forEach(el => {
-                    el.textContent = ' â†•';
+                    el.textContent = ' ↕';
                     el.style.color = '#888';
                 });
-                const arrow = sortState.asc ? ' â–²' : ' â–¼';
+                const arrow = sortState.asc ? ' ▲' : ' ▼';
                 const thSpan = document.getElementById(`sort-${tab}-${col}`);
                 if (thSpan) {
                     thSpan.textContent = arrow;
@@ -7974,7 +7974,7 @@ ${von} â€“ ${nach}`;
                     let fullName = (window._herstellerNames && window._herstellerNames[her]) ? window._herstellerNames[her] : her;
                     let herDisplay = fullName;
                     if (window._herstellerUrls && window._herstellerUrls[her]) {
-                        herDisplay += ` <a href="${window._herstellerUrls[her]}" target="_blank" title="Zu ${fullName}" style="text-decoration:none; margin-left:4px;">ðŸ”—</a>`;
+                        herDisplay += ` <a href="${window._herstellerUrls[her]}" target="_blank" title="Zu ${fullName}" style="text-decoration:none; margin-left:4px;">🔗</a>`;
                     }
                     if (window._herstellerNames && window._herstellerNames[her]) {
                         fullName = window._herstellerNames[her];
@@ -7983,7 +7983,7 @@ ${von} â€“ ${nach}`;
                     if (artDisplay && fullName) {
                         const searchArt = artDisplay.replace(/[\.\-]\d+$/, '');
                         const searchUrl = `https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?DoLog=0&Sel_Hersteller_VString=${encodeURIComponent(fullName)}&MSel_ArtikelNr_VString=${encodeURIComponent(searchArt)}&ToShow=0&MaxCount=1`;
-                        artDisplay += ` <a href="${searchUrl}" target="_blank" title="Auf spurweite-n.de Ã¶ffnen" style="text-decoration:none; margin-left:4px;">ðŸ”—</a>`;
+                        artDisplay += ` <a href="${searchUrl}" target="_blank" title="Auf spurweite-n.de öffnen" style="text-decoration:none; margin-left:4px;">🔗</a>`;
                     }
                     let displayGattung = entry.gattungDisplay || gattung;
                     let fileGattung = entry.gattungFile || gattung;
@@ -8067,7 +8067,7 @@ ${von} â€“ ${nach}`;
                     let fullName = (window._herstellerNames && window._herstellerNames[her]) ? window._herstellerNames[her] : her;
                     let herDisplay = fullName;
                     if (window._herstellerUrls && window._herstellerUrls[her]) {
-                        herDisplay += ` <a href="${window._herstellerUrls[her]}" target="_blank" title="Zu ${fullName}" style="text-decoration:none; margin-left:4px;">ðŸ”—</a>`;
+                        herDisplay += ` <a href="${window._herstellerUrls[her]}" target="_blank" title="Zu ${fullName}" style="text-decoration:none; margin-left:4px;">🔗</a>`;
                     }
                     if (window._herstellerNames && window._herstellerNames[her]) {
                         fullName = window._herstellerNames[her];
@@ -8076,7 +8076,7 @@ ${von} â€“ ${nach}`;
                     if (artDisplay && fullName) {
                         const searchArt = artDisplay.replace(/[\.\-]\d+$/, '');
                         const searchUrl = `https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?DoLog=0&Sel_Hersteller_VString=${encodeURIComponent(fullName)}&MSel_ArtikelNr_VString=${encodeURIComponent(searchArt)}&ToShow=0&MaxCount=1`;
-                        artDisplay += ` <a href="${searchUrl}" target="_blank" title="Auf spurweite-n.de Ã¶ffnen" style="text-decoration:none; margin-left:4px;">ðŸ”—</a>`;
+                        artDisplay += ` <a href="${searchUrl}" target="_blank" title="Auf spurweite-n.de öffnen" style="text-decoration:none; margin-left:4px;">🔗</a>`;
                     }
                     const tr = document.createElement('tr');
                     tr.innerHTML = `<td>${idVal}</td><td>${bauHtml}</td><td>${gattung}</td><td>${rbd}</td><td>${bw}</td><td class="inv-img-cell"><img src="data/img/loks/${gattung}.png" alt="" onerror="this.style.display='none'"></td><td>${dcc}</td><td>${decoder}</td><td>${schnittstelle}</td><td>${herDisplay}</td><td>${artDisplay}</td><td>${luemp}</td>`;
@@ -8106,7 +8106,7 @@ ${von} â€“ ${nach}`;
             };
 
             // ============================================================
-            // G-GÃ¼terwagen Inventar
+            // G-Güterwagen Inventar
             // ============================================================
             let _gData = [];          // Alle Zeilen aus g.csv (inkl. Gruppen-Header)
             let _gHeaders = [];       // Spaltennamen
@@ -9179,7 +9179,7 @@ ${von} â€“ ${nach}`;
                         const raw = lines[i];
                         if (!raw.trim()) continue;
                         if (raw.startsWith(';')) {
-                            // ZwischenÃ¼berschrift
+                            // Zwischenüberschrift
                             currentGroup = raw.slice(1).trim();
                             groupIdx++;
                             _gData.push({ _type: 'group', label: currentGroup, key: 'g' + groupIdx });
@@ -9217,7 +9217,7 @@ ${von} â€“ ${nach}`;
                 // Datenspalten
                 _gHeaders.forEach(h => {
                     if (h === 'z' || h === 'Ep') return; // z-Spalte (Ausblenden-Flag) & Ep nicht anzeigen
-                    // Nach BV: Bild-Spalte einfÃ¼gen
+                    // Nach BV: Bild-Spalte einfügen
                     if (h === 'Gattungsbezi') {
                         const thImg = document.createElement('th');
                         thImg.textContent = 'Bild';
@@ -9263,7 +9263,7 @@ ${von} â€“ ${nach}`;
                 });
                 // Toggle-Symbol aktualisieren
                 const toggle = document.querySelector('.inv-g-toggle[data-group="' + key + '"]');
-                if (toggle) toggle.textContent = _gGroupCollapsed[key] ? '+' : 'âˆ’';
+                if (toggle) toggle.textContent = _gGroupCollapsed[key] ? '+' : '−';
             }
             window._gToggleGroup = _gToggleGroup;
 
@@ -9280,7 +9280,7 @@ ${von} â€“ ${nach}`;
                 if (!tbody) return;
                 tbody.innerHTML = '';
 
-                // Filterfunktion fÃ¼r Datenzeilen
+                // Filterfunktion für Datenzeilen
                 function dataRowVisible(row) {
                     if (row._ausgeblendet && !showAusgeblendet) return false;
                     if (idTxt && !(row['Id'] || '').toLowerCase().includes(idTxt)) return false;
@@ -9313,7 +9313,7 @@ ${von} â€“ ${nach}`;
                         tr.className = 'inv-g-group-header';
                         tr.onclick = () => _gToggleGroup(row.key);
                         const collapsed = !!_gGroupCollapsed[row.key];
-                        tr.innerHTML = `<td colspan="${colCount}"><span class="inv-g-toggle" data-group="${row.key}">${collapsed ? '+' : 'âˆ’'}</span>${row.label}</td>`;
+                        tr.innerHTML = `<td colspan="${colCount}"><span class="inv-g-toggle" data-group="${row.key}">${collapsed ? '+' : '−'}</span>${row.label}</td>`;
                         tbody.appendChild(tr);
                     } else if (row._type === 'data') {
                         if (!dataRowVisible(row)) return;
@@ -9330,23 +9330,23 @@ ${von} â€“ ${nach}`;
                         const gattungbeziVal = row['Gattungsbezi'] || '';
                         _gHeaders.forEach(h => {
                             if (h === 'z' || h === 'Ep') return;
-                            // Vor Gattungsbezi: Bildzelle einfÃ¼gen
+                            // Vor Gattungsbezi: Bildzelle einfügen
                             if (h === 'Gattungsbezi') {
                                 const imgFile = `data/img/gwagen/${gattungVal}-${gattungbeziVal}.png`;
                                 html += `<td class="inv-img-cell"><img src="${imgFile}" alt="" onerror="this.style.display='none'" style="max-height:40px;"></td>`;
                             }
                             let val = row[h] || '';
-                            // Boolesche Spalten: x -> HÃ¤kchen, sonst leer
+                            // Boolesche Spalten: x -> Häkchen, sonst leer
                             if (h === 'OVP' || h === 'KK') {
                                 const check = val.toLowerCase() === 'x';
-                                html += `<td style="text-align:center;">${check ? '<span style="color:#2a7d2a; font-size:14px;">âœ“</span>' : ''}</td>`;
+                                html += `<td style="text-align:center;">${check ? '<span style="color:#2a7d2a; font-size:14px;">✓</span>' : ''}</td>`;
                                 return;
                             }
                             // KP als Eurowert
                             if (h === 'KP' && val) {
                                 let num = parseFloat(val.replace(',', '.'));
                                 if (!isNaN(num)) {
-                                    val = num.toFixed(2).replace('.', ',') + ' â‚¬';
+                                    val = num.toFixed(2).replace('.', ',') + ' €';
                                 }
                             }
                             // Art.-Nr. mit spurweite-n.de-Link
@@ -9356,7 +9356,7 @@ ${von} â€“ ${nach}`;
                                 if (fullName) {
                                     const searchArt = val.replace(/[\.\-]\d+$/, '');
                                     const url = `https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?DoLog=0&Sel_Hersteller_VString=${encodeURIComponent(fullName)}&MSel_ArtikelNr_VString=${encodeURIComponent(searchArt)}&ToShow=0&MaxCount=1`;
-                                    val = `${val} <a href="${url}" target="_blank" style="text-decoration:none;" title="spurweite-n.de">ðŸ”—</a>`;
+                                    val = `${val} <a href="${url}" target="_blank" style="text-decoration:none;" title="spurweite-n.de">🔗</a>`;
                                 }
                             }
                             // Herst mit vollem Namen
@@ -9364,7 +9364,7 @@ ${von} â€“ ${nach}`;
                                 const fullName = (window._herstellerNames && window._herstellerNames[val]) ? window._herstellerNames[val] : val;
                                 let display = fullName;
                                 if (window._herstellerUrls && window._herstellerUrls[val]) {
-                                    display += ` <a href="${window._herstellerUrls[val]}" target="_blank" style="text-decoration:none;">ðŸ”—</a>`;
+                                    display += ` <a href="${window._herstellerUrls[val]}" target="_blank" style="text-decoration:none;">🔗</a>`;
                                 }
                                 html += `<td>${display}</td>`;
                                 return;
@@ -9555,7 +9555,7 @@ ${von} â€“ ${nach}`;
                 max-width: 900px;
             }
 
-            /* Pfeilloses Label fÃ¼r Start-/Endbf auf Karten */
+            /* Pfeilloses Label für Start-/Endbf auf Karten */
             .bf-label::before {
                 display: none !important;
             }
