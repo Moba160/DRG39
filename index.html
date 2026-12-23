@@ -1452,6 +1452,253 @@
             text-align: left;
         }
 
+        /* Rollmaterial Zeilen-Editor & Speichern */
+        .inv-add-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            color: #8a97ab;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1;
+            padding: 1px 4px;
+            margin-right: 2px;
+            vertical-align: middle;
+        }
+
+        .inv-add-btn:hover,
+        #inv-neu-table tbody tr:hover .inv-add-btn {
+            color: #1f7a38;
+            border-color: #9ecfa9;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .inv-del-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            color: #9aa5b4;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1;
+            padding: 1px 4px;
+            margin-right: 3px;
+            vertical-align: middle;
+        }
+
+        .inv-del-btn:hover,
+        #inv-neu-table tbody tr:hover .inv-del-btn {
+            color: #b42318;
+            border-color: #e6a8a2;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        #inv-neu-save-btn {
+            cursor: pointer;
+            padding: 1px 6px;
+            font-size: 12px;
+            border: 1px solid #b0bdd8;
+            border-radius: 4px;
+            background: #fff;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        #inv-neu-save-btn:hover {
+            background: #e6eefc;
+        }
+
+        #inv-neu-save-btn.inv-save-dirty {
+            background: #fff3cd;
+            border-color: #d99b00;
+            color: #6d4c00;
+            font-weight: bold;
+        }
+
+        #inv-neu-edit-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            background: rgba(0, 0, 0, 0.45);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        #inv-neu-edit-modal.visible {
+            display: flex;
+        }
+
+        #inv-neu-edit-dialog {
+            background: #fff;
+            border: 1px solid #a8b8d8;
+            border-radius: 8px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+            width: 100%;
+            max-width: 780px;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-size: 12px;
+            color: #222;
+        }
+
+        #inv-neu-edit-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #dce4f0;
+            border-bottom: 1px solid #a8b8d8;
+        }
+
+        #inv-neu-edit-header h3 {
+            margin: 0;
+            font-size: 14px;
+            color: #1f3354;
+        }
+
+        #inv-neu-edit-preview {
+            max-height: 36px;
+            max-width: 240px;
+            display: none;
+            object-fit: contain;
+        }
+
+        #inv-neu-edit-body {
+            padding: 12px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .inv-edit-section {
+            border: 1px solid #d5dfef;
+            border-radius: 6px;
+            padding: 8px 10px;
+            background: #f7f9fc;
+        }
+
+        .inv-edit-section-title {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #46608a;
+            margin-bottom: 6px;
+        }
+
+        .inv-edit-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px 10px;
+        }
+
+        .inv-edit-field {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .inv-edit-field.span-2 {
+            grid-column: span 2;
+        }
+
+        .inv-edit-field.span-4 {
+            grid-column: span 4;
+        }
+
+        .inv-edit-field label {
+            font-size: 11px;
+            color: #445;
+            font-weight: 600;
+        }
+
+        .inv-edit-field input[type="text"],
+        .inv-edit-field textarea {
+            font-size: 12px;
+            font-family: inherit;
+            padding: 4px 6px;
+            border: 1px solid #b0bdd8;
+            border-radius: 4px;
+            background: #fff;
+            color: #222;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .inv-edit-field input[type="text"]:focus,
+        .inv-edit-field textarea:focus {
+            outline: none;
+            border-color: #4a7fcb;
+            box-shadow: 0 0 0 2px rgba(74, 127, 203, 0.2);
+        }
+
+        .inv-edit-flags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .inv-edit-flag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #inv-neu-edit-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            background: #edf1f7;
+            border-top: 1px solid #c5cfe0;
+        }
+
+        #inv-neu-edit-hint {
+            font-size: 11px;
+            color: #556;
+        }
+
+        .inv-edit-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .inv-edit-actions button {
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid #9db0ce;
+            background: #fff;
+            color: #223;
+        }
+
+        .inv-edit-actions button.primary {
+            background: #3567b5;
+            border-color: #285193;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .inv-edit-actions button.primary:hover {
+            background: #2b589d;
+        }
+
         /* G-Tabelle: GruppenkÃ¶pfe und ausgeblendet */
         .inv-g-group-header td {
             background: #d4e2f0 !important;
@@ -2075,6 +2322,7 @@
                                           </div>
                                           <div style="display:flex; align-items:center; gap:4px; margin-right:4px;">
                                               <span id="inv-neu-count" style="font-size:11px; color:#555; white-space:nowrap;"></span>
+                                              <button id="inv-neu-save-btn" type="button" style="display:none;" onclick="saveFahrzeuge()" title="Änderungen in fahrzeuge.csv speichern – beim ersten Klick Datei wählen">&#x2B07;</button>
                                               <button onclick="invNeuReset()" style="cursor:pointer; padding:0 4px; font-size:13px;" title="Filter zurücksetzen">&#10006;</button>
                                           </div>
                                       </th>
@@ -4077,31 +4325,31 @@
                 });
             }
 
-            async function idbSaveHandle(handle) {
+            async function idbSaveHandle(handle, key = _IDB_KEY) {
                 const db = await idbOpen();
                 return new Promise((resolve, reject) => {
                     const tx = db.transaction(_IDB_STORE, 'readwrite');
-                    const req = tx.objectStore(_IDB_STORE).put(handle, _IDB_KEY);
+                    const req = tx.objectStore(_IDB_STORE).put(handle, key);
                     req.onsuccess = () => resolve();
                     req.onerror = e => reject(e.target.error);
                 });
             }
 
-            async function idbLoadHandle() {
+            async function idbLoadHandle(key = _IDB_KEY) {
                 const db = await idbOpen();
                 return new Promise((resolve, reject) => {
                     const tx = db.transaction(_IDB_STORE, 'readonly');
-                    const req = tx.objectStore(_IDB_STORE).get(_IDB_KEY);
+                    const req = tx.objectStore(_IDB_STORE).get(key);
                     req.onsuccess = e => resolve(e.target.result || null);
                     req.onerror = e => reject(e.target.error);
                 });
             }
 
-            async function idbDeleteHandle() {
+            async function idbDeleteHandle(key = _IDB_KEY) {
                 const db = await idbOpen();
                 return new Promise((resolve, reject) => {
                     const tx = db.transaction(_IDB_STORE, 'readwrite');
-                    const req = tx.objectStore(_IDB_STORE).delete(_IDB_KEY);
+                    const req = tx.objectStore(_IDB_STORE).delete(key);
                     req.onsuccess = () => resolve();
                     req.onerror = e => reject(e.target.error);
                 });
@@ -7868,11 +8116,433 @@ ${von} â€“ ${nach}`;
             let _gLoadPromise = null;
             // NEU (fahrzeuge.csv) Inventar
             let _neuData = [];
+            let _neuHeaderLine = '';
+            let _neuRawTrailingNewline = false;
+            let _neuDirtyRows = new Set();
+            let _neuDeletedCount = 0;
+            let _neuFsHandle = null;
+            let _neuEditingIdx = -1;
+            let _neuEditingOrigCols = [];
+            const _IDB_KEY_FAHRZEUGE = 'fahrzeuge_csv';
             let _neuLoadPromise = null;
             function neuLoadCSV() {
                 if (!_neuLoadPromise) _neuLoadPromise = _neuLoadCSV_internal();
                 return _neuLoadPromise;
             }
+
+            function _escHtml(str) {
+                return String(str || '').replace(/[&<>"']/g, c => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                }[c]));
+            }
+
+            function _sanitizeTsvField(str) {
+                return String(str ?? '').replace(/[\t\r\n]+/g, ' ');
+            }
+
+            function buildFahrzeugeCsv() {
+                let header = _neuHeaderLine;
+                const needsAnmerkungHeader = Array.from(_neuDirtyRows).some(idx => {
+                    const l = _neuData[idx];
+                    if (!l || l.startsWith(';')) return false;
+                    const c = l.split('\t');
+                    return (c[27] || '').trim() !== '';
+                });
+                if (header && needsAnmerkungHeader && header.split('\t').length < 28) {
+                    header += '\tAnmerkung';
+                }
+                const lines = header ? [header, ..._neuData] : [..._neuData];
+                return lines.join('\n') + (_neuRawTrailingNewline ? '\n' : '');
+            }
+
+            function fahrzeugeClassicDownload() {
+                const csv = buildFahrzeugeCsv();
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'fahrzeuge.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function updateNeuSaveBtn() {
+                const btn = document.getElementById('inv-neu-save-btn');
+                if (!btn) return;
+                const dirtyCount = _neuDirtyRows.size + _neuDeletedCount;
+                if (dirtyCount === 0) {
+                    btn.style.display = 'none';
+                    btn.classList.remove('inv-save-dirty');
+                    return;
+                }
+                btn.style.display = '';
+                const icon = _neuFsHandle ? '\uD83D\uDCBE' : '\u2B07';
+                btn.textContent = dirtyCount > 0 ? (icon + ' (' + dirtyCount + ')') : icon;
+                btn.classList.toggle('inv-save-dirty', dirtyCount > 0);
+                if (_neuFsHandle) {
+                    const base = 'fahrzeuge.csv speichern in: ' + (_neuFsHandle.name || 'fahrzeuge.csv') + ' (Klick zum Speichern, Rechtsklick zum Trennen)';
+                    btn.title = dirtyCount > 0 ? (dirtyCount + ' ungespeicherte Änderung(en) – ' + base) : base;
+                } else {
+                    btn.title = dirtyCount > 0
+                        ? (dirtyCount + ' ungespeicherte Änderung(en) – Klick wählt fahrzeuge.csv zum direkten Speichern (oder Download-Fallback)')
+                        : 'fahrzeuge.csv speichern – beim ersten Klick Datei wählen';
+                }
+            }
+
+            (async () => {
+                if (!window.showSaveFilePicker) return;
+                try {
+                    const h = await idbLoadHandle(_IDB_KEY_FAHRZEUGE);
+                    if (h) {
+                        _neuFsHandle = h;
+                        updateNeuSaveBtn();
+                    }
+                } catch (e) { /* IDB-Fehler ignorieren */ }
+            })();
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('inv-neu-save-btn');
+                if (btn) {
+                    btn.addEventListener('contextmenu', async (e) => {
+                        if (!_neuFsHandle) return;
+                        e.preventDefault();
+                        _neuFsHandle = null;
+                        await idbDeleteHandle(_IDB_KEY_FAHRZEUGE).catch(() => { });
+                        updateNeuSaveBtn();
+                    });
+                }
+                const modal = document.getElementById('inv-neu-edit-modal');
+                if (modal) {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) closeInvNeuEditor();
+                    });
+                }
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal && modal.classList.contains('visible')) {
+                        closeInvNeuEditor();
+                    }
+                });
+            });
+
+            window.addEventListener('beforeunload', (e) => {
+                if (_neuDirtyRows.size > 0 || _neuDeletedCount > 0) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            });
+
+            window.saveFahrzeuge = async function () {
+                const csv = buildFahrzeugeCsv();
+
+                if (!window.showSaveFilePicker) {
+                    fahrzeugeClassicDownload();
+                    _neuDirtyRows.clear();
+                    _neuDeletedCount = 0;
+                    updateNeuSaveBtn();
+                    return;
+                }
+
+                if (_neuFsHandle) {
+                    try {
+                        const perm = await _neuFsHandle.requestPermission({ mode: 'readwrite' });
+                        if (perm === 'granted') {
+                            await writeViaHandle(_neuFsHandle, csv);
+                            _neuDirtyRows.clear();
+                            _neuDeletedCount = 0;
+                            const btn = document.getElementById('inv-neu-save-btn');
+                            if (btn) { btn.textContent = '\u2713'; btn.classList.remove('inv-save-dirty'); setTimeout(() => updateNeuSaveBtn(), 1200); }
+                            return;
+                        } else {
+                            _neuFsHandle = null;
+                            await idbDeleteHandle(_IDB_KEY_FAHRZEUGE).catch(() => { });
+                            updateNeuSaveBtn();
+                        }
+                    } catch (e) {
+                        _neuFsHandle = null;
+                        await idbDeleteHandle(_IDB_KEY_FAHRZEUGE).catch(() => { });
+                        updateNeuSaveBtn();
+                    }
+                }
+
+                try {
+                    const handle = await window.showSaveFilePicker({
+                        suggestedName: 'fahrzeuge.csv',
+                        types: [{
+                            description: 'CSV/TSV-Datei',
+                            accept: { 'text/csv': ['.csv'] }
+                        }]
+                    });
+                    _neuFsHandle = handle;
+                    await idbSaveHandle(handle, _IDB_KEY_FAHRZEUGE);
+                    await writeViaHandle(handle, csv);
+                    _neuDirtyRows.clear();
+                    _neuDeletedCount = 0;
+                    const btn = document.getElementById('inv-neu-save-btn');
+                    if (btn) { btn.textContent = '\u2713'; btn.classList.remove('inv-save-dirty'); setTimeout(() => updateNeuSaveBtn(), 1200); }
+                } catch (e) {
+                    if (e.name !== 'AbortError') {
+                        console.warn('Speichern fehlgeschlagen, Fallback:', e);
+                        fahrzeugeClassicDownload();
+                        _neuDirtyRows.clear();
+                        _neuDeletedCount = 0;
+                        updateNeuSaveBtn();
+                    }
+                }
+            };
+
+            const _NEU_FLAG_FIELDS = [
+                { id: 'inv-edit-gam', idx: 10 },
+                { id: 'inv-edit-z', idx: 11 },
+                { id: 'inv-edit-zugschluss', idx: 17 },
+                { id: 'inv-edit-bel', idx: 19 },
+                { id: 'inv-edit-kd', idx: 25 },
+                { id: 'inv-edit-puf', idx: 26 }
+            ];
+
+            const _NEU_TEXT_FIELDS = [
+                { id: 'inv-edit-id', idx: 0 },
+                { id: 'inv-edit-epoche', idx: 1 },
+                { id: 'inv-edit-bv', idx: 2 },
+                { id: 'inv-edit-gattung', idx: 3 },
+                { id: 'inv-edit-gb', idx: 4 },
+                { id: 'inv-edit-ord', idx: 5 },
+                { id: 'inv-edit-dir', idx: 6 },
+                { id: 'inv-edit-bw', idx: 7 },
+                { id: 'inv-edit-hst', idx: 8 },
+                { id: 'inv-edit-art', idx: 9 },
+                { id: 'inv-edit-lup', idx: 12 },
+                { id: 'inv-edit-ovp', idx: 13 },
+                { id: 'inv-edit-datum', idx: 14 },
+                { id: 'inv-edit-kp', idx: 15 },
+                { id: 'inv-edit-quelle', idx: 16 },
+                { id: 'inv-edit-zuglauf', idx: 18 },
+                { id: 'inv-edit-korr', idx: 20 },
+                { id: 'inv-edit-set', idx: 21 },
+                { id: 'inv-edit-adr', idx: 22 },
+                { id: 'inv-edit-dec', idx: 23 },
+                { id: 'inv-edit-ss', idx: 24 },
+                { id: 'inv-edit-anmerkung', idx: 27 }
+            ];
+
+            function _nextNeuIdForPrefix(prefix) {
+                const p = (prefix || 'L').toUpperCase();
+                let maxNum = 0;
+                const re = new RegExp('^' + p + '(\\d+)"?$', 'i');
+                for (let i = 0; i < _neuData.length; i++) {
+                    const line = _neuData[i];
+                    if (!line || line.startsWith(';')) continue;
+                    const idCell = (line.split('\t')[0] || '').trim();
+                    const m = idCell.match(re);
+                    if (m) {
+                        const n = parseInt(m[1], 10);
+                        if (n > maxNum) maxNum = n;
+                    }
+                }
+                return p + (maxNum + 1);
+            }
+
+            window.insertInvNeuRowAfter = function (rowIdx) {
+                if (rowIdx < 0 || rowIdx >= _neuData.length) return;
+                const refLine = _neuData[rowIdx];
+                if (!refLine || refLine.startsWith(';')) return;
+                const refCols = refLine.split('\t');
+                const refId = (refCols[0] || '').trim();
+                const firstChar = refId.charAt(0).toUpperCase();
+                const prefix = ['L', 'P', 'G'].includes(firstChar) ? firstChar : 'L';
+                const newId = _nextNeuIdForPrefix(prefix);
+
+                const newCols = new Array(27).fill('');
+                newCols[0] = newId;
+                newCols[1] = refCols[1] || '';
+
+                const insertIdx = rowIdx + 1;
+                _neuData.splice(insertIdx, 0, newCols.join('\t'));
+
+                // Dirty-Indizes hinter der eingefügten Zeile um +1 verschieben
+                const shifted = new Set();
+                _neuDirtyRows.forEach(idx => shifted.add(idx >= insertIdx ? idx + 1 : idx));
+                shifted.add(insertIdx);
+                _neuDirtyRows = shifted;
+
+                updateNeuSaveBtn();
+
+                const view = document.getElementById('inv-neu-view');
+                const prevScrollTop = view ? view.scrollTop : 0;
+                const prevScrollLeft = view ? view.scrollLeft : 0;
+                invNeuRender();
+                if (view) {
+                    view.scrollTop = prevScrollTop;
+                    view.scrollLeft = prevScrollLeft;
+                }
+                openInvNeuEditor(insertIdx, 'inv-edit-bv');
+            };
+
+            window.deleteInvNeuRow = function (rowIdx) {
+                if (rowIdx < 0 || rowIdx >= _neuData.length) return;
+                const rawLine = _neuData[rowIdx];
+                if (!rawLine || rawLine.startsWith(';')) return;
+                const cols = rawLine.split('\t');
+                const id = (cols[0] || '').trim() || ('Zeile ' + (rowIdx + 1));
+                const details = [cols[3], cols[5]].map(s => (s || '').trim()).filter(Boolean).join(', ');
+                const label = details ? (id + ' (' + details + ')') : id;
+
+                if (!window.confirm('Zeile „' + label + '“ wirklich löschen?')) return;
+
+                _neuData.splice(rowIdx, 1);
+
+                // Dirty-Indizes aktualisieren: gelöschte Zeile entfernen, nachfolgende um -1 verschieben
+                const shifted = new Set();
+                _neuDirtyRows.forEach(idx => {
+                    if (idx < rowIdx) shifted.add(idx);
+                    else if (idx > rowIdx) shifted.add(idx - 1);
+                });
+                _neuDirtyRows = shifted;
+                _neuDeletedCount++;
+
+                updateNeuSaveBtn();
+
+                const view = document.getElementById('inv-neu-view');
+                const prevScrollTop = view ? view.scrollTop : 0;
+                const prevScrollLeft = view ? view.scrollLeft : 0;
+                invNeuRender();
+                if (view) {
+                    view.scrollTop = prevScrollTop;
+                    view.scrollLeft = prevScrollLeft;
+                }
+            };
+
+            window.openInvNeuEditor = function (rowIdx, focusFieldId) {
+                const rawLine = _neuData[rowIdx];
+                if (rawLine === undefined || rawLine.startsWith(';')) return;
+                const modal = document.getElementById('inv-neu-edit-modal');
+                if (!modal) return;
+
+                _neuEditingIdx = rowIdx;
+                const cols = rawLine.split('\t');
+                _neuEditingOrigCols = cols.slice();
+
+                const titleEl = document.getElementById('inv-neu-edit-title');
+                const rowId = cols[0] || '';
+                if (titleEl) titleEl.textContent = 'Fahrzeug bearbeiten: ' + (rowId || ('Zeile ' + (rowIdx + 1)));
+
+                // Hersteller-Datalist befüllen
+                const hstList = document.getElementById('inv-neu-hst-list');
+                if (hstList && window._herstellerNames) {
+                    hstList.innerHTML = Object.entries(window._herstellerNames)
+                        .map(([k, name]) => '<option value="' + _escHtml(k) + '">' + _escHtml(name) + '</option>')
+                        .join('');
+                }
+
+                // Textfelder füllen
+                _NEU_TEXT_FIELDS.forEach(f => {
+                    const el = document.getElementById(f.id);
+                    if (el) el.value = cols[f.idx] !== undefined ? cols[f.idx] : '';
+                });
+
+                // Checkbox-Flags füllen (Merke ursprünglichen Checked-Zustand)
+                _NEU_FLAG_FIELDS.forEach(f => {
+                    const el = document.getElementById(f.id);
+                    if (!el) return;
+                    const v = (cols[f.idx] || '').trim().toLowerCase();
+                    const isChecked = (v === 'x' || (f.idx === 11 && v === 'z'));
+                    el.checked = isChecked;
+                    el.dataset.origChecked = isChecked ? '1' : '0';
+                });
+
+                // Vorschaubild aktualisieren
+                const preview = document.getElementById('inv-neu-edit-preview');
+                if (preview) {
+                    const idType = rowId.charAt(0).toUpperCase();
+                    let src = '';
+                    if (idType === 'P') src = 'data/img/pwagen/' + rowId + '.png';
+                    else if (idType === 'G') src = 'data/img/gwagen/' + rowId + '.png';
+                    else if (rowId) src = LOKS_NEU_IMG_PATH + rowId + '-' + (cols[8] || '') + (cols[9] || '') + '-' + (cols[5] || '') + '.png';
+                    if (src) {
+                        preview.style.display = 'none';
+                        preview.onload = () => { preview.style.display = 'block'; };
+                        preview.onerror = () => { preview.style.display = 'none'; };
+                        preview.src = src;
+                    } else {
+                        preview.style.display = 'none';
+                        preview.src = '';
+                    }
+                }
+
+                modal.classList.add('visible');
+                const targetInput = (focusFieldId && document.getElementById(focusFieldId)) || document.getElementById('inv-edit-id');
+                if (targetInput) {
+                    setTimeout(() => {
+                        targetInput.scrollIntoView({ block: 'center', behavior: 'instant' });
+                        targetInput.focus();
+                        if (targetInput.type === 'text' && typeof targetInput.select === 'function') {
+                            targetInput.select();
+                        }
+                    }, 10);
+                }
+            };
+
+            window.closeInvNeuEditor = function () {
+                const modal = document.getElementById('inv-neu-edit-modal');
+                if (modal) modal.classList.remove('visible');
+                _neuEditingIdx = -1;
+                _neuEditingOrigCols = [];
+            };
+
+            window.applyInvNeuEditor = function (event) {
+                if (event) event.preventDefault();
+                if (_neuEditingIdx < 0 || _neuEditingIdx >= _neuData.length) {
+                    closeInvNeuEditor();
+                    return;
+                }
+
+                const origLine = _neuData[_neuEditingIdx];
+                const updated = _neuEditingOrigCols.slice();
+                const anmVal = _sanitizeTsvField(document.getElementById('inv-edit-anmerkung')?.value || '');
+                const minLen = Math.max(27, updated.length, anmVal !== '' ? 28 : 27);
+                while (updated.length < minLen) updated.push('');
+
+                _NEU_TEXT_FIELDS.forEach(f => {
+                    const el = document.getElementById(f.id);
+                    if (!el) return;
+                    const newVal = _sanitizeTsvField(el.value);
+                    if (f.idx < minLen) updated[f.idx] = newVal;
+                });
+
+                _NEU_FLAG_FIELDS.forEach(f => {
+                    const el = document.getElementById(f.id);
+                    if (!el) return;
+                    const origChecked = el.dataset.origChecked === '1';
+                    if (el.checked === origChecked) {
+                        // Unverändert: Originalwert (z.B. '-', '?', '') nicht überschreiben
+                        return;
+                    }
+                    if (el.checked) {
+                        updated[f.idx] = 'x';
+                    } else {
+                        const prev = (_neuEditingOrigCols[f.idx] || '').trim();
+                        updated[f.idx] = (prev === '-') ? '-' : '';
+                    }
+                });
+
+                const newLine = updated.join('\t');
+                if (newLine !== origLine) {
+                    _neuData[_neuEditingIdx] = newLine;
+                    _neuDirtyRows.add(_neuEditingIdx);
+                    updateNeuSaveBtn();
+
+                    const view = document.getElementById('inv-neu-view');
+                    const prevScrollTop = view ? view.scrollTop : 0;
+                    const prevScrollLeft = view ? view.scrollLeft : 0;
+                    invNeuRender();
+                    if (view) {
+                        view.scrollTop = prevScrollTop;
+                        view.scrollLeft = prevScrollLeft;
+                    }
+                }
+                closeInvNeuEditor();
+            };
 
             async function _neuLoadCSV_internal() {
                 window._neuLoaded = true;
@@ -7880,16 +8550,21 @@ ${von} â€“ ${nach}`;
                     const resp = await fetch('data/rollmaterial/fahrzeuge.csv');
                     const buf = await resp.arrayBuffer();
                     const text = new TextDecoder('utf-8').decode(buf);
+                    _neuRawTrailingNewline = text.endsWith('\n');
                     const lines = text.split('\n');
+                    _neuData = [];
+                    _neuHeaderLine = '';
 
                     for (let i = 0; i < lines.length; i++) {
-                        const line = lines[i].trim();
-                        if (!line) continue;
-                        if (i === 0 && !line.startsWith(';')) {
+                        const rawLine = lines[i].replace(/\r$/, '');
+                        if (!rawLine.trim()) continue;
+                        if (i === 0 && !rawLine.startsWith(';')) {
+                            _neuHeaderLine = rawLine;
                             continue;
                         }
-                        _neuData.push(line);
+                        _neuData.push(rawLine);
                     }
+                    updateNeuSaveBtn();
                     invNeuRender();
                 } catch (e) {
                     console.error('Fehler beim Laden von fahrzeuge.csv', e);
@@ -8100,7 +8775,7 @@ ${von} â€“ ${nach}`;
                 let currentGroup = null;
                 let groupId = 0;
 
-                _neuData.forEach(line => {
+                _neuData.forEach((line, rowIdx) => {
                     if (line.startsWith(';')) {
                         groupId++;
                         currentGroup = { id: groupId, title: line.substring(1), items: [] };
@@ -8192,13 +8867,13 @@ ${von} â€“ ${nach}`;
                             currentGroup = { id: groupId, title: "Ungruppiert", items: [] };
                             groups.push(currentGroup);
                         }
-                        currentGroup.items.push(cols);
+                        currentGroup.items.push({ idx: rowIdx, cols });
                     }
                 });
 
                 let hasLoks = false;
                 groups.forEach(g => {
-                    if (g.items.some(c => (c[0] || '').toLowerCase().startsWith('l'))) {
+                    if (g.items.some(item => (item.cols[0] || '').toLowerCase().startsWith('l'))) {
                         hasLoks = true;
                     }
                 });
@@ -8218,7 +8893,7 @@ ${von} â€“ ${nach}`;
                     trHeader.style.cursor = 'pointer';
                     // Determine majority prefix (L, P, G)
                       let counts = {L:0, P:0, G:0};
-                      group.items.forEach(c => { const p = (c[0]||'').charAt(0).toUpperCase(); if(counts[p]!==undefined) counts[p]++; });
+                      group.items.forEach(item => { const p = (item.cols[0]||'').charAt(0).toUpperCase(); if(counts[p]!==undefined) counts[p]++; });
                       let maxC = 0, maxP = 'L';
                       for (let p in counts) { if(counts[p]>maxC) { maxC = counts[p]; maxP = p; } }
                       
@@ -8242,7 +8917,9 @@ ${von} â€“ ${nach}`;
                     tbody.appendChild(trHeader);
 
                     // Group items
-                    group.items.forEach(cols => {
+                    group.items.forEach(item => {
+                        const rowIdx = item.idx;
+                        const cols = item.cols;
                         const tr = document.createElement('tr');
                         tr.className = 'neu-group-row-' + group.id;
                         tr.style.display = window._allNeuCollapsed ? 'none' : '';
@@ -8274,7 +8951,7 @@ ${von} â€“ ${nach}`;
                         let gattungHtml = '';
                         let ordHtml = '';
                         if (idType === 'P' || idType === 'G') {
-                            ordHtml = formatGat(cols[4]) + '<br>' + ord;
+                            ordHtml = '<span data-edit-field="inv-edit-gb">' + formatGat(cols[4]) + '</span><br><span data-edit-field="inv-edit-ord">' + ord + '</span>';
                             gattungHtml = formatGat(cols[3]);
                         } else {
                             ordHtml = ord;
@@ -8300,6 +8977,7 @@ ${von} â€“ ${nach}`;
                         if (hst && window._herstellerUrls && window._herstellerUrls[hst]) {
                             hstHtml = '<a href="' + window._herstellerUrls[hst] + '" target="_blank" title="Gehe zu ' + fullName + '" style="text-decoration:none; color:inherit;">' + hst + '</a>';
                         }
+                        if (hstHtml) hstHtml = '<span data-edit-field="inv-edit-hst">' + hstHtml + '</span>';
 
                         let artHtml = art;
                         if (art && fullName) {
@@ -8307,10 +8985,11 @@ ${von} â€“ ${nach}`;
                             const searchUrl = 'https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?DoLog=0&Sel_Hersteller_VString=' + encodeURIComponent(fullName) + '&MSel_ArtikelNr_VString=' + encodeURIComponent(searchArt) + '&ToShow=0&MaxCount=1';
                             artHtml = '<a href="' + searchUrl + '" target="_blank" title="Verweis auf spurweite-n.de" style="text-decoration:none; color:inherit;">' + art + '</a>';
                         }
+                        if (artHtml) artHtml = '<span data-edit-field="inv-edit-art">' + artHtml + '</span>';
 
                         // ---- z-Flag ----
                         const zFlag = (cols[11] || '').toLowerCase() === 'x';
-                        const zHtml = zFlag ? '<span style="color:red;font-weight:bold;font-size:10px;margin-right:2px;">z</span>' : '';
+                        const zHtml = zFlag ? '<span data-edit-field="inv-edit-z" style="color:red;font-weight:bold;font-size:10px;margin-right:2px;">z</span>' : '';
 
                         // ---- LüP ----
                         const lupStr = (cols[12] || '');
@@ -8331,21 +9010,21 @@ ${von} â€“ ${nach}`;
                             : '';
 
                         // ---- Datum / KP / Quelle ----
-                        let kpStr = cols[15] ? '<span style="color:#000;"><b>' + cols[15] + '&euro;</b></span>' : '';
-                        let datumStr = cols[14] ? '<span>' + cols[14] + '</span>' : '';
+                        let kpStr = cols[15] ? '<span data-edit-field="inv-edit-kp" style="color:#000;"><b>' + cols[15] + '&euro;</b></span>' : '';
+                        let datumStr = cols[14] ? '<span data-edit-field="inv-edit-datum">' + cols[14] + '</span>' : '';
                         let topRowHtml = (kpStr || datumStr) ? '<div style="display:flex; justify-content:space-between; gap:4px; font-size:10px; color:#666;">' + datumStr + kpStr + '</div>' : '';
-                        const quelleHtml = cols[16] ? '<div style="font-size:10px;color:#888;">' + cols[16] + '</div>' : '';
+                        const quelleHtml = cols[16] ? '<div data-edit-field="inv-edit-quelle" style="font-size:10px;color:#888;">' + cols[16] + '</div>' : '';
                         const kaufHtml = [topRowHtml, quelleHtml].filter(Boolean).join('');
 
                         // ---- Ausstattungs-Symbole ----
                         let ausstattungHtml = '';
                         // GAM
                         if (cols[10] && cols[10].trim().toLowerCase() === 'x') {
-                            ausstattungHtml += '<span title="Glockenankermotor" style="cursor:help;font-size:14px;">&#9673;</span>';
+                            ausstattungHtml += '<span data-edit-field="inv-edit-gam" title="Glockenankermotor" style="cursor:help;font-size:14px;">&#9673;</span>';
                         }
                         // Zugschlussscheibe
                         if ((cols[17] || '').toLowerCase() === 'x') {
-                            ausstattungHtml += '<svg width="12" height="16" viewBox="0 0 12 16" style="vertical-align:middle;margin:0 1px;" title="Zugschlussscheibe">'
+                            ausstattungHtml += '<svg data-edit-field="inv-edit-zugschluss" width="12" height="16" viewBox="0 0 12 16" style="vertical-align:middle;margin:0 1px;" title="Zugschlussscheibe">'
                               + '<rect x="0.5" y="0.5" width="11" height="15" fill="white" stroke="#333" stroke-width="1"/>'
                               + '<polygon points="0.5,0.5 11.5,0.5 6,8" fill="red"/>'
                               + '<polygon points="0.5,15.5 11.5,15.5 6,8" fill="red"/>'
@@ -8355,7 +9034,7 @@ ${von} â€“ ${nach}`;
                         }
                         // KD
                         if ((cols[25] || '').toLowerCase() === 'x') {
-                            ausstattungHtml += '<svg width="16" height="14" viewBox="0 0 16 14" style="vertical-align:middle;margin:0 1px;" title="KD-Schnittstelle">'
+                            ausstattungHtml += '<svg data-edit-field="inv-edit-kd" width="16" height="14" viewBox="0 0 16 14" style="vertical-align:middle;margin:0 1px;" title="KD-Schnittstelle">'
                               + '<rect x="1" y="4" width="14" height="6" rx="2" fill="none" stroke="#333" stroke-width="1.2"/>'
                               + '<line x1="4" y1="7" x2="4" y2="4" stroke="#333" stroke-width="1"/>'
                               + '<line x1="4" y1="4" x2="7" y2="4" stroke="#333" stroke-width="1"/>'
@@ -8367,7 +9046,7 @@ ${von} â€“ ${nach}`;
                         }
                         // Puf
                         if ((cols[26] || '').toLowerCase() === 'x') {
-                            ausstattungHtml += '<svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin:0 1px;" title="Pufferkondensator">'
+                            ausstattungHtml += '<svg data-edit-field="inv-edit-puf" width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin:0 1px;" title="Pufferkondensator">'
                               + '<line x1="2" y1="7" x2="5" y2="7" stroke="#333" stroke-width="1.2"/>'
                               + '<line x1="5" y1="3" x2="5" y2="11" stroke="#333" stroke-width="2"/>'
                               + '<line x1="9" y1="3" x2="9" y2="11" stroke="#333" stroke-width="2"/>'
@@ -8379,44 +9058,58 @@ ${von} â€“ ${nach}`;
                         let anmerkungHtml = '';
                         let rowStyle = '';
                         if (cols[20] && cols[20].trim() !== '') {
-                            anmerkungHtml += '% ';
+                            anmerkungHtml += '<span data-edit-field="inv-edit-korr">% </span>';
                             rowStyle = 'background-color:#fffde7;';
                         }
                         if ((cols[19] || '').toLowerCase() === 'x') {
-                            anmerkungHtml += '<svg width="14" height="18" viewBox="0 0 14 18" style="vertical-align:middle;" title="Beleuchtung">'
+                            anmerkungHtml += '<svg data-edit-field="inv-edit-bel" width="14" height="18" viewBox="0 0 14 18" style="vertical-align:middle;" title="Beleuchtung">'
                               + '<circle cx="7" cy="7" r="5" fill="#ffe066" stroke="#cc9900" stroke-width="1.2"/>'
                               + '<rect x="4.5" y="11.5" width="5" height="2" rx="0.5" fill="#999"/>'
                               + '<rect x="5" y="13.5" width="4" height="1.5" rx="0.5" fill="#999"/>'
                               + '<line x1="7" y1="2" x2="7" y2="0.5" stroke="#cc9900" stroke-width="1"/>'
                               + '</svg> ';
                         }
+                        if (cols[27]) {
+                            anmerkungHtml += _escHtml(cols[27]);
+                        }
                         let zuglaufHtml = cols[18] || '';
 
                         // ---- Adr/Dec/SS ----
                         let adrDecHtml = '';
-                        if (cols[22]) adrDecHtml += '<div><b>' + cols[22] + '</b></div>';
-                        if (cols[23]) adrDecHtml += '<div>' + cols[23] + '</div>';
-                        if (cols[24]) adrDecHtml += '<div>' + cols[24] + '</div>';
+                        if (cols[22]) adrDecHtml += '<div data-edit-field="inv-edit-adr"><b>' + cols[22] + '</b></div>';
+                        if (cols[23]) adrDecHtml += '<div data-edit-field="inv-edit-dec">' + cols[23] + '</div>';
+                        if (cols[24]) adrDecHtml += '<div data-edit-field="inv-edit-ss">' + cols[24] + '</div>';
 
                         tr.style.cssText = rowStyle;
+                        if (_neuDirtyRows.has(rowIdx)) {
+                            tr.style.boxShadow = 'inset 3px 0 0 #d99b00';
+                        }
+                        tr.ondblclick = (e) => {
+                            if (e.target.closest('a, button, input')) return;
+                            const fieldEl = e.target.closest('[data-edit-field]');
+                            const focusId = fieldEl ? fieldEl.getAttribute('data-edit-field') : '';
+                            openInvNeuEditor(rowIdx, focusId);
+                        };
+                        const addBtnHtml = '<button type="button" class="inv-add-btn" title="Neue Zeile direkt darunter einfügen" onclick="event.stopPropagation(); insertInvNeuRowAfter(' + rowIdx + ')">+</button>';
+                        const delBtnHtml = '<button type="button" class="inv-del-btn" title="Zeile löschen" onclick="event.stopPropagation(); deleteInvNeuRow(' + rowIdx + ')">&times;</button>';
                         tr.innerHTML = 
-                            '<td style="padding:1px 4px; vertical-align:middle; white-space:nowrap;">' + zHtml + id + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle;">' + (cols[1] || '') + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle;">' + (cols[2] || '') + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle;">' + ordHtml + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle;">' + gattungHtml + '</td>' +
-                            '<td class="lok-col" style="padding:1px 4px; vertical-align:middle; font-size:10px;' + (hasLoks ? '' : 'display:none;') + '">' + adrDecHtml + '</td>' +
-                            '<td class="inv-img-cell" style="padding:0 2px; vertical-align:middle;"><div class="img-col-div"><img src="' + imgSrc + '"></div></td>' +
-                            '<td class="lok-col" style="padding:1px 4px; vertical-align:middle;' + (hasLoks ? '' : 'display:none;') + '">' + (cols[6] || '') + '</td>' +
-                            '<td class="lok-col" style="padding:1px 4px; vertical-align:middle;' + (hasLoks ? '' : 'display:none;') + '">' + (cols[7] || '') + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle; text-align:right; white-space:nowrap;">' + lupHtml + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle;">' + (hstHtml ? hstHtml + ' ' : '') + artHtml + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle;">' + setHtml + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + kaufHtml + '</td>' +
-                            '<td style="padding:1px 4px; text-align:center; vertical-align:middle; white-space:nowrap;">' + ausstattungHtml + '</td>' +
-                            '<td style="padding:1px 4px; text-align:center; vertical-align:middle;">' + ovpHtml + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + zuglaufHtml + '</td>' +
-                            '<td style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + anmerkungHtml + '</td>';
+                            '<td data-edit-field="inv-edit-id" style="padding:1px 4px; vertical-align:middle; white-space:nowrap;">' + addBtnHtml + delBtnHtml + zHtml + id + '</td>' +
+                            '<td data-edit-field="inv-edit-epoche" style="padding:1px 4px; vertical-align:middle;">' + (cols[1] || '') + '</td>' +
+                            '<td data-edit-field="inv-edit-bv" style="padding:1px 4px; vertical-align:middle;">' + (cols[2] || '') + '</td>' +
+                            '<td data-edit-field="inv-edit-ord" style="padding:1px 4px; vertical-align:middle;">' + ordHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-gattung" style="padding:1px 4px; vertical-align:middle;">' + gattungHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-adr" class="lok-col" style="padding:1px 4px; vertical-align:middle; font-size:10px;' + (hasLoks ? '' : 'display:none;') + '">' + adrDecHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-id" class="inv-img-cell" style="padding:0 2px; vertical-align:middle;"><div class="img-col-div"><img src="' + imgSrc + '"></div></td>' +
+                            '<td data-edit-field="inv-edit-dir" class="lok-col" style="padding:1px 4px; vertical-align:middle;' + (hasLoks ? '' : 'display:none;') + '">' + (cols[6] || '') + '</td>' +
+                            '<td data-edit-field="inv-edit-bw" class="lok-col" style="padding:1px 4px; vertical-align:middle;' + (hasLoks ? '' : 'display:none;') + '">' + (cols[7] || '') + '</td>' +
+                            '<td data-edit-field="inv-edit-lup" style="padding:1px 4px; vertical-align:middle; text-align:right; white-space:nowrap;">' + lupHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-hst" style="padding:1px 4px; vertical-align:middle;">' + (hstHtml ? hstHtml + ' ' : '') + artHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-set" style="padding:1px 4px; vertical-align:middle;">' + setHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-datum" style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + kaufHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-gam" style="padding:1px 4px; text-align:center; vertical-align:middle; white-space:nowrap;">' + ausstattungHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-ovp" style="padding:1px 4px; text-align:center; vertical-align:middle;">' + ovpHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-zuglauf" style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + zuglaufHtml + '</td>' +
+                            '<td data-edit-field="inv-edit-anmerkung" style="padding:1px 4px; vertical-align:middle; font-size:11px;">' + anmerkungHtml + '</td>';
                         // Fehlenden Bildnamen anzeigen wenn kein Bild vorhanden
                         const imgEl = tr.querySelector('.inv-img-cell img');
                         if (imgEl) {
@@ -8437,7 +9130,7 @@ ${von} â€“ ${nach}`;
                 const totalAll = _neuData.filter(l => !l.startsWith(';')).length;
                 const countEl = document.getElementById('inv-neu-count');
                 if (countEl) {
-                    countEl.textContent = ' ' + totalItems + '/' + totalAll + ' Einträge';
+                    countEl.textContent = ' ' + totalItems + ' von ' + totalAll + ' Einträgen';
                 }
 
                 // Dynamische Spaltenbreite: genau so breit wie das breiteste sichtbare Bild
@@ -8874,6 +9567,168 @@ ${von} â€“ ${nach}`;
             }
         </style>
 
+
+        <!-- Rollmaterial Zeilen-Editor Modal -->
+        <div id="inv-neu-edit-modal" role="dialog" aria-modal="true" aria-labelledby="inv-neu-edit-title">
+            <form id="inv-neu-edit-dialog" onsubmit="applyInvNeuEditor(event)">
+                <div id="inv-neu-edit-header">
+                    <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                        <h3 id="inv-neu-edit-title">Fahrzeug bearbeiten</h3>
+                        <img id="inv-neu-edit-preview" src="" alt="Vorschau">
+                    </div>
+                    <button type="button" onclick="closeInvNeuEditor()" title="Schließen (Esc)" style="background:transparent; border:none; font-size:20px; line-height:1; cursor:pointer; color:#445;">&times;</button>
+                </div>
+                <div id="inv-neu-edit-body">
+                    <div class="inv-edit-section">
+                        <div class="inv-edit-section-title">Stammdaten</div>
+                        <div class="inv-edit-grid">
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-id">ID</label>
+                                <input type="text" id="inv-edit-id">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-epoche">Epoche</label>
+                                <input type="text" id="inv-edit-epoche" list="inv-neu-ep-list">
+                                <datalist id="inv-neu-ep-list">
+                                    <option value="I"></option>
+                                    <option value="II"></option>
+                                    <option value="III"></option>
+                                    <option value="IV"></option>
+                                    <option value="V"></option>
+                                    <option value="VI"></option>
+                                </datalist>
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-bv">BV</label>
+                                <input type="text" id="inv-edit-bv">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-lup">L&uuml;P</label>
+                                <input type="text" id="inv-edit-lup">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-gattung">Gattung (^hoch^ _tief_)</label>
+                                <input type="text" id="inv-edit-gattung">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-gb">Gattungsbezirk</label>
+                                <input type="text" id="inv-edit-gb">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-ord">Ordnungsnummer</label>
+                                <input type="text" id="inv-edit-ord">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-set">Set</label>
+                                <input type="text" id="inv-edit-set">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inv-edit-section">
+                        <div class="inv-edit-section-title">Lok / Einsatzdaten</div>
+                        <div class="inv-edit-grid">
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-dir">Direktion (RBD)</label>
+                                <input type="text" id="inv-edit-dir">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-bw">Bahnbetriebswerk (BW)</label>
+                                <input type="text" id="inv-edit-bw">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-adr">Adresse (Adr)</label>
+                                <input type="text" id="inv-edit-adr">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-dec">Decoder (Dec)</label>
+                                <input type="text" id="inv-edit-dec">
+                            </div>
+                            <div class="inv-edit-field span-2">
+                                <label for="inv-edit-ss">Schnittstelle (SS)</label>
+                                <input type="text" id="inv-edit-ss">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inv-edit-section">
+                        <div class="inv-edit-section-title">Modell &amp; Kauf</div>
+                        <div class="inv-edit-grid">
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-hst">Hersteller (Hst)</label>
+                                <input type="text" id="inv-edit-hst" list="inv-neu-hst-list">
+                                <datalist id="inv-neu-hst-list"></datalist>
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-art">Art.-Nr.</label>
+                                <input type="text" id="inv-edit-art">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-datum">Datum</label>
+                                <input type="text" id="inv-edit-datum" placeholder="TT.MM.JJJJ">
+                            </div>
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-kp">Kaufpreis (KP)</label>
+                                <input type="text" id="inv-edit-kp">
+                            </div>
+                            <div class="inv-edit-field span-2">
+                                <label for="inv-edit-quelle">Quelle</label>
+                                <input type="text" id="inv-edit-quelle">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inv-edit-section">
+                        <div class="inv-edit-section-title">Ausstattung &amp; Flags</div>
+                        <div class="inv-edit-flags">
+                            <label class="inv-edit-flag"><input type="checkbox" id="inv-edit-z"> z (ausgeblendet)</label>
+                            <label class="inv-edit-flag"><input type="checkbox" id="inv-edit-gam"> GAM (Glockenankermotor)</label>
+                            <label class="inv-edit-flag"><input type="checkbox" id="inv-edit-zugschluss"> Zugschluss</label>
+                            <label class="inv-edit-flag"><input type="checkbox" id="inv-edit-bel"> Beleuchtung</label>
+                            <label class="inv-edit-flag"><input type="checkbox" id="inv-edit-kd"> KD-Schnittstelle</label>
+                            <label class="inv-edit-flag"><input type="checkbox" id="inv-edit-puf"> Pufferkondensator</label>
+                        </div>
+                        <div class="inv-edit-grid">
+                            <div class="inv-edit-field">
+                                <label for="inv-edit-ovp">OVP (leer = keine)</label>
+                                <input type="text" id="inv-edit-ovp" list="inv-neu-ovp-list">
+                                <datalist id="inv-neu-ovp-list">
+                                    <option value="x"></option>
+                                    <option value="O"></option>
+                                    <option value="?"></option>
+                                    <option value="-"></option>
+                                </datalist>
+                            </div>
+                            <div class="inv-edit-field span-2">
+                                <label for="inv-edit-korr">Korr (z.B. Bild)</label>
+                                <input type="text" id="inv-edit-korr">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inv-edit-section">
+                        <div class="inv-edit-section-title">Zuglauf &amp; Anmerkung</div>
+                        <div class="inv-edit-grid">
+                            <div class="inv-edit-field span-4">
+                                <label for="inv-edit-zuglauf">Zuglauf</label>
+                                <input type="text" id="inv-edit-zuglauf">
+                            </div>
+                            <div class="inv-edit-field span-4">
+                                <label for="inv-edit-anmerkung">Anmerkung</label>
+                                <input type="text" id="inv-edit-anmerkung">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="inv-neu-edit-footer">
+                    <span id="inv-neu-edit-hint">Danach oben auf „Speichern“ (&#x2B07;/&#x1F4BE;) klicken, um <code>fahrzeuge.csv</code> zu schreiben.</span>
+                    <div class="inv-edit-actions">
+                        <button type="button" onclick="closeInvNeuEditor()">Abbrechen</button>
+                        <button type="submit" class="primary">&Uuml;bernehmen</button>
+                    </div>
+                </div>
+            </form>
+        </div>
 
 </body>
 
