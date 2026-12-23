@@ -3448,6 +3448,37 @@
                 if (!entry) return '';
                 return `${(entry['Id'] || entry.id || '').trim()}.png`;
             }
+            // Maßstabsgetreue Bildskalierung in Modellgarnituren (Referenz: Loks ~1,60 px/mm)
+            const MG_PX_PER_MM = 1.60;
+            const MG_SCALE_DEFAULTS = {
+                lok:  { factor: 1.0,              minRatio: 1.25, maxRatio: 1.95 },
+                wagen:{ factor: 1.60 / 2.11,      minRatio: 1.70, maxRatio: 2.60 },
+                g:    { factor: 1.60 / 2.61,      minRatio: 2.00, maxRatio: 3.20 }
+            };
+            function _applyMgImgScale(img, type, entry, targetPxPerMm = MG_PX_PER_MM) {
+                const apply = () => {
+                    if (img._fallback || img._fb || !img.naturalWidth || !img.naturalHeight) return;
+                    const cfg = MG_SCALE_DEFAULTS[type] || MG_SCALE_DEFAULTS.wagen;
+                    const rawLup = entry ? (entry.luemp !== undefined ? entry.luemp : entry['LüP']) : '';
+                    const lupMm = parseFloat(String(rawLup || '').replace(',', '.'));
+                    let targetW;
+                    if (!isNaN(lupMm) && lupMm > 0) {
+                        const natRatio = img.naturalWidth / lupMm;
+                        if (natRatio >= cfg.minRatio && natRatio <= cfg.maxRatio) {
+                            targetW = lupMm * targetPxPerMm;
+                        } else {
+                            targetW = img.naturalWidth * cfg.factor * (targetPxPerMm / MG_PX_PER_MM);
+                        }
+                    } else {
+                        targetW = img.naturalWidth * cfg.factor * (targetPxPerMm / MG_PX_PER_MM);
+                    }
+                    img.style.width = Math.max(1, Math.round(targetW)) + 'px';
+                    img.style.height = 'auto';
+                    img.style.maxHeight = 'none';
+                };
+                if (img.complete && img.naturalWidth > 0) apply();
+                else img.addEventListener('load', apply, { once: true });
+            }
             let _loksData = [];          // alle Einträge aus loks.csv
             let _loksImgCache = {};      // gattung -> true/false
             let _loksFilterNotUsed = false;  // Nur nicht verwendete Loks anzeigen
@@ -4198,11 +4229,12 @@
                             img.style.margin = '0';
                             if (v.type === 'lok') {
                                 img.src = LOKS_IMG_PATH + _lokImgFile(ae);
-                                img.onerror = function () { if (!this._fb) { this._fb = true; this.src = LOKS_IMG_PATH + 'rangierlok.gif'; } };
+                                img.onerror = function () { if (!this._fb) { this._fb = true; this.style.width = ''; this.style.height = '28px'; this.src = LOKS_IMG_PATH + 'rangierlok.gif'; } };
                             } else {
                                 img.src = PWAGEN_IMG_PATH + _pwagenImgFile(ae);
-                                img.onerror = function () { if (!this._fb) { this._fb = true; this.src = PWAGEN_IMG_PATH + 'Unbekannt.png'; } };
+                                img.onerror = function () { if (!this._fb) { this._fb = true; this.style.width = ''; this.style.height = '28px'; this.src = PWAGEN_IMG_PATH + 'Unbekannt.png'; } };
                             }
+                            _applyMgImgScale(img, v.type, ae, 0.90);
                             if (v.mirrored) img.style.transform = 'scaleX(-1)';
                             td4.appendChild(img);
                         }
@@ -5443,11 +5475,15 @@
                         img.onerror = function () {
                             if (!this._fallback) {
                                 this._fallback = true;
+                                this.style.width = '';
+                                this.style.height = '';
+                                this.style.maxHeight = '';
                                 this.src = v.type === 'lok'
                                     ? LOKS_IMG_PATH + 'rangierlok.gif'
                                     : PWAGEN_IMG_PATH + 'Unbekannt.png';
                             }
                         };
+                        _applyMgImgScale(img, v.type, activeEntry, MG_PX_PER_MM);
                         item.appendChild(img);
 
                         if (v.type === 'lok' && v.entries && v.entries.length > 1) {
